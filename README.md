@@ -51,7 +51,8 @@ Se utilzaran las teconlogias necesitas para crear una aplicación móvil con un 
 
 
 
-
+# Base de datos 
+Para la base de datos creamos una sql creamos un sql el cuál lo gestionaremos con mysql 
 
 # Equipo
 
