@@ -40,7 +40,7 @@ fun NavigationComponent(
             //Primero hago el inicio
             NavItem(
                 nombre = "Inicio",
-                icon = painterResource(R.drawable.ic_launcher_foreground),
+                icon = painterResource(R.drawable.home_icon),
                 isSelected = seleted == "inicio",
                 onClick = {onItemClick()}
             )
@@ -48,7 +48,7 @@ fun NavigationComponent(
             //Después el armario
             NavItem(
                 nombre = stringResource(R.string.nav_armario),
-                icon = painterResource(R.drawable.ic_launcher_foreground),
+                icon = painterResource(R.drawable.closet_icon),
                 isSelected = seleted == "armario",
                 onClick = {onItemClick()}
             )
@@ -56,7 +56,7 @@ fun NavigationComponent(
             //Después el Perfil
             NavItem(
                 nombre = stringResource(R.string.nav_perfil),
-                icon = painterResource(R.drawable.ic_launcher_foreground),
+                icon = painterResource(R.drawable.profile_icon),
                 isSelected = seleted == "perfil",
                 onClick = {onItemClick()}
             )
