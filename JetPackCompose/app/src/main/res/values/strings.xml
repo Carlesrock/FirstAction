@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">JetPackCompose</string>
+
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_armario">Armario</string>
+    <string name="nav_perfil">Perfil</string>
+
+
+
+
+</resources>
