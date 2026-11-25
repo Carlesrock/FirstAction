@@ -5,7 +5,13 @@
     <string name="nav_armario">Armario</string>
     <string name="nav_perfil">Perfil</string>
 
-
+    <string name="titulo_bienvenido">Hola,%1$s</string>
+    <string name="titulo_lookHoy">Tu look de hoy</string>
+    <string name="subtitulo_lookHoy">Conjunto perfecto para hoy</string>
+    <string name="nPrendas">%1$d prendas</string>
+    <string name="nombrePrenda">%1$s </string>
+    <string name="caractePrenda">%1$s</string>
+    <string name="text_descubrir_outfit">Descubrir más combinaciones</string>
 
 
 </resources>
