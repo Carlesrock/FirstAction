@@ -4,43 +4,63 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.NavigationComponent
+import androidx.compose.ui.unit.sp
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier
 ){
-
     Column(
         verticalArrangement = Arrangement.Center,
         modifier = modifier.padding(10.dp)
     ) {
-
-
+        //Saludo de bienvenida
+        Welcoming(modifier)
+        Spacer(modifier = modifier.height(16.dp))
+        //Ahora el espacio del tiempo
 
 
     }
+}
 
 
+@Composable
+fun Welcoming(
+    modifier: Modifier
+){
+    Row(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = modifier.fillMaxSize()
+    ) {
+        Text(
+            text = stringResource(R.string.titulo_bienvenido," Carles"),
+            fontSize = 30.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = modifier.padding(5.dp)
+        )
 
+        Icon(
+            painter = painterResource(R.drawable.profile_icon),
+            contentDescription ="Account",
+            modifier.size(50.dp)
 
-
-
-
-
-
-
-
+        )
+    }
 }
 
 
