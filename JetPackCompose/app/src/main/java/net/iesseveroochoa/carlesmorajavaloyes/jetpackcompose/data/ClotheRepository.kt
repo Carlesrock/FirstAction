@@ -85,13 +85,13 @@ object ClotheRepository {
     Método for getting all the clothes
      */
 
-    fun getAllClothes():List<Clothe>{
+    fun getAllClothes(): List<Clothe> {
         return exampleClothes.toList();
     }
 
     //Method for getting a clothe by Id
-    fun getClotheById(id:Int): Clothe?{
-        return exampleClothes.find { it.id==id }
+    fun getClotheById(id: Int): Clothe? {
+        return exampleClothes.find { it.id == id }
     }
 
 
