@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
@@ -38,6 +39,9 @@ fun MainScreen(
         WeatherCard()
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
+        OutfitCard()
+        Spacer(modifier = modifier.height(16.dp))
+
     }
 }
 
