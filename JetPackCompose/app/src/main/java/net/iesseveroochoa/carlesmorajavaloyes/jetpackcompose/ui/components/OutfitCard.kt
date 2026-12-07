@@ -60,7 +60,7 @@ fun ClothePart() {
 
     ) {
         Image(
-            painter = painterResource(R.drawable.camera_icon),
+            painter = painterResource(R.drawable.cloud_icon),
 
             contentDescription = "Clothe",
             modifier = Modifier.size(60.dp)
