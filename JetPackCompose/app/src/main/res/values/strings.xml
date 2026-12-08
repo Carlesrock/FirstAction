@@ -27,4 +27,10 @@
     <string name="min_temp">Min %s ºC</string>
 
 
+    <string name="name_clothe"> %s</string>
+    <string name="color_name"> %s</string>
+    <string name="material_name"> %s</string>
+    <string name="marca_name"> %s</string>
+
+
 </resources>

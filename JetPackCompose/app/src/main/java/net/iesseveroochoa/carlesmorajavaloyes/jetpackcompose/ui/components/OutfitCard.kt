@@ -12,19 +12,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Clothe
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 @Composable
-fun OutfitCard() {
+fun OutfitCard(
+    clotheList: List<Clothe>,
+
+    modifier: Modifier = Modifier
+) {
 
     Card() {
         Column(
@@ -36,13 +46,13 @@ fun OutfitCard() {
         ) {
 
             //Llamamos 4 veces al componente para crear el este
-            ClothePart()
+            ClothePart(clotheList)
             Spacer(modifier = Modifier.height(16.dp))
-            ClothePart()
+            ClothePart(clotheList)
             Spacer(modifier = Modifier.height(16.dp))
-            ClothePart()
+            ClothePart(clotheList)
             Spacer(modifier = Modifier.height(16.dp))
-            ClothePart()
+            ClothePart(clotheList)
 
         }
     }
@@ -52,8 +62,10 @@ fun OutfitCard() {
 
 
 @Composable
-fun ClothePart() {
-
+fun ClothePart(
+    clotheList: List<Clothe>
+) {
+    val ropa = clotheList.first()
     Row(
         modifier = Modifier
             .padding(5.dp)
@@ -61,11 +73,11 @@ fun ClothePart() {
         verticalAlignment = Alignment.CenterVertically
 
     ) {
-        Image(
-            painter = painterResource(R.drawable.cloud_icon),
-
-            contentDescription = "Clothe",
-            modifier = Modifier.size(60.dp)
+        AsyncImage(
+            model = ropa.foto_prenda,
+            contentDescription = ropa.nombre,
+            modifier = Modifier.size(50.dp),
+            contentScale = ContentScale.Crop
         )
         Column(
             verticalArrangement = Arrangement.SpaceBetween,
@@ -74,18 +86,21 @@ fun ClothePart() {
         ) {
             //Nombre Prenda
             Text(
-                text = "Gorra Ralph"
+                text = stringResource(R.string.name_clothe,ropa.nombre),
+                style = MaterialTheme.typography.titleSmall
             )
             Row() {
 
                 //Marca
                 Text(
-                    text = "Ralph Lauren"
+                    text = stringResource(R.string.marca_name,ropa.marca),
+                    style = MaterialTheme.typography.bodyMedium
                 )
 
                 //Color
                 Text(
-                    text = "Marrón",
+                    text = stringResource(R.string.color_name,ropa.color),
+                    style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Right
                 )
 
@@ -109,7 +124,10 @@ fun ClothePart() {
 @Preview(showBackground = true)
 @Composable
 fun OutfitCardPreview() {
+    val clothelist = ClotheRepository.getAllClothes()
     JetPackComposeTheme() {
-        OutfitCard()
+        OutfitCard(
+            clotheList = clothelist
+        )
     }
 }

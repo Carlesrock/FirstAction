@@ -14,7 +14,7 @@ data class Clothe(
     val id:Int,
     val nombre:String,
     val usuario_id: Int,
-    val color: Color,
+    val color: String,
     val marca:String,
     val rando_temperatura_id: Int,
     val categoria_id: Int,

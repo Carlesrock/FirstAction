@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ButtonChangeOutfit
@@ -39,7 +40,10 @@ fun MainScreen(
 
     modifier: Modifier = Modifier
 ) {
+    //Cogemos los datos del usuario Carles
     val users = UserRepository.getAllUsers().first()
+    //Cogemos la lista de ropa que tiene el usuario
+    val clotheList = ClotheRepository.getAllClothes()
     Column(
         verticalArrangement = Arrangement.Center,
         modifier = modifier
@@ -54,7 +58,7 @@ fun MainScreen(
         WeatherCard()
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
-        OutfitCard()
+        OutfitCard(clotheList)
         Spacer(modifier = modifier.height(16.dp))
         //Botón para crear otro outfit
         ButtonChangeOutfit()
@@ -102,7 +106,7 @@ fun UserAvatar(nombre: String) {
             .size(50.dp)
             .clip(CircleShape)
             .background(Color(0xFF193D50)),
-            //Clickable para ir a la página de profile
+        //Clickable para ir a la página de profile
 
         contentAlignment = Alignment.Center
     ) {
