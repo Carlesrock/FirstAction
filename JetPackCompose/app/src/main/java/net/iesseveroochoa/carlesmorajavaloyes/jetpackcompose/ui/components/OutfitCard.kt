@@ -69,7 +69,7 @@ fun ClothePart() {
         )
         Column(
             verticalArrangement = Arrangement.SpaceBetween,
-
+            modifier = Modifier.padding(5.dp)
             //modifier = Modifier.fillMaxWidth()
         ) {
             //Nombre Prenda

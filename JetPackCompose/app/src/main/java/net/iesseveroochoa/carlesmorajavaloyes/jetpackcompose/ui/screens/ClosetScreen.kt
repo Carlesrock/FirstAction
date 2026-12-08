@@ -1,6 +1,5 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
-import android.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,28 +7,20 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusModifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Clothe
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ClotheCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
@@ -72,12 +63,12 @@ fun ClosetScreen() {
  */
 
 
-
-
 @Composable
-fun ButtonAddClothe(){
-    FilledTonalButton(onClick = {},
-        modifier = Modifier.fillMaxWidth()){
+fun ButtonAddClothe() {
+    FilledTonalButton(
+        onClick = {},
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
@@ -92,11 +83,6 @@ fun ButtonAddClothe(){
     }
 
 
-
-
-
-
-
 }
 
 @Composable
@@ -104,12 +90,15 @@ fun ClosetList(modifier: Modifier = Modifier) {
 
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = modifier.padding(5.dp)
+        modifier = modifier
+            .padding(5.dp)
             .fillMaxWidth()
     ) {
-        Text("Tus prendas",
+        Text(
+            "Tus prendas",
             fontWeight = FontWeight.Bold,
-            fontSize = 20.sp)
+            fontSize = 20.sp
+        )
 
         Text(
             text = "12 Prendas"
@@ -123,17 +112,15 @@ fun ClosetList(modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-         items(clothes) { e ->
+        items(clothes) { e ->
             ClotheCard(
-                image = e.foto_prenda  ,
+                image = e.foto_prenda,
                 name = e.nombre,
                 modifier = Modifier.fillMaxWidth()
             )
         }
     }
 }
-
-
 
 
 /**

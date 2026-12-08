@@ -19,4 +19,12 @@
     <string name="n_clothes">%s prendas </string>
 
 
+    <string name="weather_location">%s</string>
+    <string name="temperature_rigthNow">%s ºC</string>
+    <string name="type_weather">%s</string>
+    <string name="sensation_temp">%s</string>
+    <string name="max_temp">Max %s ºC</string>
+    <string name="min_temp">Min %s ºC</string>
+
+
 </resources>
