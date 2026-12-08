@@ -22,13 +22,13 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 
 @Composable
 fun ClotheCard(
-    @DrawableRes image: Int,
-    @StringRes name: Int,
+     image: String,
+     name: String,
     modifier: Modifier = Modifier
 ) {
     Card(modifier = modifier.width(100.dp)) {
         Image(
-            painter = painterResource(image),
+            painter = image,
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = Modifier
@@ -47,7 +47,7 @@ fun ClotheCard(
 @Preview(showBackground = true)
 @Composable
 fun ClotheCardPreview() {
-    val imagen = R.drawable.home_icon
+    val imagen = R.drawable.cloud_icon
     val name = R.string.nav_perfil
     JetPackComposeTheme() {
         ClotheCard(

@@ -10,6 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Clothe
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Closet
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.OutfitList
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Profile

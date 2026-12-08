@@ -1,7 +1,9 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
 import android.R
+import android.media.Image
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -10,8 +12,8 @@ import androidx.compose.ui.graphics.Color
  */
 data class Clothe(
     val id:Int,
+    val nombre:String,
     val usuario_id: Int,
-    val nombre: String,
     val color: Color,
     val marca:String,
     val rando_temperatura_id: Int,
@@ -20,5 +22,5 @@ data class Clothe(
     val estilo: Styles,
     val material: String,
     val estacion: Stations,
-    @DrawableRes val foto_prenda: Int
+    val foto_prenda: String,
 )

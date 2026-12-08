@@ -20,6 +20,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Clothe
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ButtonChangeOutfit
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
@@ -27,8 +29,10 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 
 @Composable
 fun MainScreen(
+
     modifier: Modifier = Modifier
 ){
+
     Column(
         verticalArrangement = Arrangement.Center,
         modifier = modifier.padding(10.dp)
@@ -75,11 +79,14 @@ fun Welcoming(
 }
 
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun MainScreenPreview(){
+
     JetPackComposeTheme {
-        MainScreen()
+        MainScreen(
+
+        )
     }
 }
 

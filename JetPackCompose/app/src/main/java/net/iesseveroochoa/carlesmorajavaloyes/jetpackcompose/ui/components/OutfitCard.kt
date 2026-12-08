@@ -1,6 +1,7 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,7 @@ fun OutfitCard() {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(5.dp)
+                //clickable
         ) {
 
             //Llamamos 4 veces al componente para crear el este
