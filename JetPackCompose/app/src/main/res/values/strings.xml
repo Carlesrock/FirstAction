@@ -32,5 +32,11 @@
     <string name="material_name"> %s</string>
     <string name="marca_name"> %s</string>
 
+    <string name="name_filtro">%s</string>
+
+
+    <string name="pasos_screen">PASO %s de 4</string>
+    <string name="paso_tittle">%s</string>
+
 
 </resources>

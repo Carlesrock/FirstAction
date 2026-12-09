@@ -1,5 +1,6 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,10 +17,12 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ClotheCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
@@ -39,10 +42,10 @@ fun ClosetScreen() {
         Spacer(modifier = Modifier.height(16.dp))
         //Filtros para filtrar en el armario
         Row() {
-            FilterField()
-            FilterField()
-            FilterField()
-            FilterField()
+            FilterField("Todo 12 ")
+            FilterField("Parte de arriba")
+            FilterField("Pantalones")
+            FilterField("Zapatos")
         }
         //La lista de ropa que hay en el armario
         Spacer(modifier = Modifier.height(16.dp))
@@ -73,10 +76,7 @@ fun ButtonAddClothe() {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-
             Text("Añadir una prenda")
-
-
         }
 
 
@@ -128,7 +128,9 @@ fun ClosetList(modifier: Modifier = Modifier) {
  * u ordenar un grupo específico de prendas
  */
 @Composable
-fun FilterField() {
+fun FilterField(
+    nombre: String
+) {
     Card(
         shape = RoundedCornerShape(20.dp)
     ) {
@@ -137,7 +139,9 @@ fun FilterField() {
             horizontalArrangement = Arrangement.SpaceEvenly
 
         ) {
-            Text("Todo 12")
+            Text(
+                text = stringResource(R.string.name_filtro,nombre)
+            )
         }
     }
 }
