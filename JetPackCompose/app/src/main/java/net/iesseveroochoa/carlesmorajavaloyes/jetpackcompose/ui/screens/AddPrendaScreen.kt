@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ButtonClothe
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.StatusCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
@@ -23,6 +24,8 @@ fun AddPrendaScreen(
            "1",
        )
         Spacer(modifier= Modifier.height(16.dp))
+        //Para realizar fotos clickables
+        ButtonClothe()
 
 
 
@@ -32,15 +35,9 @@ fun AddPrendaScreen(
 }
 
 
-
-
-
 @Preview(showBackground = true)
-
 @Composable
 fun AddPrendaScreenPreview(){
-
-
     JetPackComposeTheme {
         AddPrendaScreen(
             modifier = Modifier
