@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="fbb364ff-f997-4c33-a17b-3ec8d502f4af" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/BD/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/database/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BD/diagrama.png" beforeDir="false" afterPath="$PROJECT_DIR$/database/scheme/diagrama.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BD/first_action.sql" beforeDir="false" afterPath="$PROJECT_DIR$/database/first_action.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BD/tablas.png" beforeDir="false" afterPath="$PROJECT_DIR$/database/scheme/tablas.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/AndroidProjectSystem.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/AndroidProjectSystem.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/deploymentTargetSelector.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/runConfigurations.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/runConfigurations.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/androidTest/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ExampleInstrumentedTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/androidTest/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ExampleInstrumentedTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/FirstActionApp.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/FirstActionApp.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/data/ClotheRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/data/ClotheRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/data/UserRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/data/UserRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/Clothe.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/Clothe.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/Stations.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/Stations.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/Styles.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/Styles.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/User.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/model/User.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/ButtonChangeOutfit.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/ButtonChangeOutfit.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/ButtonClothe.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/ButtonClothe.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/ClotheCard.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/ClotheCard.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/OutfitCard.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/OutfitCard.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/StatusCard.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/StatusCard.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/WeatherCard.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/components/WeatherCard.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/AddPrendaScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/AddPrendaScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/ClosetScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/ClosetScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/DataPrendaAdd.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/DataPrendaAdd.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/MainScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/MainScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/ProfileScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/screens/ProfileScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/theme/Color.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/theme/Color.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/theme/Theme.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/theme/Theme.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/theme/Type.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ui/theme/Type.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/keepRules/rules.keep" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/keepRules/rules.keep" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/addprenda_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/addprenda_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/arrowback_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/arrowback_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/arrowinbto.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/arrowinbto.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/camera_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/camera_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/check_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/check_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/closet_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/closet_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/cloud_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/cloud_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/delete_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/delete_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/edit_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/edit_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/favorite_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/favorite_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/home_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/home_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/ic_launcher_background.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/ic_launcher_foreground.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/noimage_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/noimage_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/notifiaction_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/notifiaction_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/privacy_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/privacy_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/profile_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/profile_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/question_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/question_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/reload_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/reload_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/drawable/seach_icon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/drawable/seach_icon.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-anydpi/ic_launcher.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-anydpi/ic_launcher.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-hdpi/ic_launcher.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-mdpi/ic_launcher.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/values/colors.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/values/themes.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/values/themes.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/xml/backup_rules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/main/res/xml/data_extraction_rules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/app/src/test/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ExampleUnitTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/app/src/test/java/net/iesseveroochoa/carlesmorajavaloyes/jetpackcompose/ExampleUnitTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradle.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradle/gradle-daemon-jvm.properties" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradle/gradle-daemon-jvm.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradle/libs.versions.toml" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradle/libs.versions.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradlew" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/gradlew.bat" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/gradlew.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JetPackCompose/settings.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/mobile/settings.gradle.kts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Carlesrock"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Carlesrock/FirstAction.git",
+    "accountId": "5383dba1-7e26-4df3-a937-05fa3f89c473"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NtS8FhWCgRBC842CovMvor1ZoX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Carlesroca/Documents/FirstAction",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Carlesroca\Documents\FirstAction\database\scheme" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fbb364ff-f997-4c33-a17b-3ec8d502f4af" name="Changes" comment="" />
+      <created>1798064708831</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798064708831</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
