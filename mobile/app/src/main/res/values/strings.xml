@@ -54,5 +54,15 @@
     <string name="titulo_bienvenido">Hola,%1$s</string>
 
 
+    <!--PrendaScreen.kt -->
+    <string name="prenda_title">%s</string>
+    <string name="descripcion_prenda">Descripción de la prenda</string>
+    <string name="detalles_prenda">Detalles</string>
+    <string name="parte_prenda">Parte </string>
+    <string name="color_prenda">Color</string>
+    <string name="marca_prenda">Marca</string>
+    <string name="impermeable">Impermeable</string>
+    <string name="material_prenda">Material</string>
+
 
 </resources>
