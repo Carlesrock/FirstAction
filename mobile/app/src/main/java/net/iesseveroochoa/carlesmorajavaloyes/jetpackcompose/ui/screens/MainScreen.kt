@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ButtonChangeOutfit
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
@@ -37,7 +38,8 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
  */
 @Composable
 fun MainScreen(
-
+    listaPrendas:List<Prenda>,
+    onPrendaClick:(Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     //Cogemos los datos del usuario Carles
@@ -53,18 +55,16 @@ fun MainScreen(
 
         //Saludo de bienvenida
         Welcoming(users, modifier)
-        Spacer(modifier = modifier.height(8.dp))
+        Spacer(modifier = modifier.height(16.dp))
         //Ahora el espacio del tiempo
         WeatherCard()
-        Spacer(modifier = modifier.height(8.dp))
+        Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
         OutfitCard(clotheList)
-        Spacer(modifier = modifier.height(8.dp))
+        Spacer(modifier = modifier.height(16.dp))
         //Botón para crear otro outfit
         ButtonChangeOutfit()
     }
-
-
 }
 
 /**
@@ -126,7 +126,8 @@ fun MainScreenPreview() {
 
     JetPackComposeTheme {
         MainScreen(
-
+            listaPrendas = ClotheRepository.getAllClothes(),
+            onPrendaClick = {}
         )
     }
 }

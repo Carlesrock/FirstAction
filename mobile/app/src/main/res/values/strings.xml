@@ -43,9 +43,12 @@
     <string name="button_continuar">Continuar</string>
 
 
-
+    <!--BackButton.kt-->
     <string name="back">volver</string>
-    <string name="main_tittle">Tu outfit listo </string>
+
+
+    <!--FirstActionApp.kt -->
+    <string name="main_tittle">Home </string>
     <string name="armario_tittle">Armario</string>
     <string name="perfil_tittle">Perfil</string>
     <string name="detallePrenda_tittle">Detalle de la prenda</string>

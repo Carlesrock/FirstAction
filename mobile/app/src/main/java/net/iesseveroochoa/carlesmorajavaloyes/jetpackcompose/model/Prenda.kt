@@ -1,16 +1,10 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
-import android.R
-import android.media.Image
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
-import androidx.compose.ui.graphics.Color
-
 /**
  * Here is where we add the properties of the object
  * we are using at the app
  */
-data class Clothe(
+data class Prenda(
     val id:Int,
     val nombre:String,
     val usuario_id: Int,

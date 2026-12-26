@@ -1,7 +1,5 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,13 +24,12 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Clothe
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 @Composable
 fun OutfitCard(
-    clotheList: List<Clothe>,
-
+    prendaList: List<Prenda>,
     modifier: Modifier = Modifier
 ) {
 
@@ -46,13 +43,13 @@ fun OutfitCard(
         ) {
 
             //Llamamos 4 veces al componente para crear el este
-            ClothePart(clotheList)
+            ClothePart(prendaList)
             Spacer(modifier = Modifier.height(16.dp))
-            ClothePart(clotheList)
+            ClothePart(prendaList)
             Spacer(modifier = Modifier.height(16.dp))
-            ClothePart(clotheList)
+            ClothePart(prendaList)
             Spacer(modifier = Modifier.height(16.dp))
-            ClothePart(clotheList)
+            ClothePart(prendaList)
 
         }
     }
@@ -63,9 +60,9 @@ fun OutfitCard(
 
 @Composable
 fun ClothePart(
-    clotheList: List<Clothe>
+    prendaList: List<Prenda>
 ) {
-    val ropa = clotheList.first()
+    val ropa = prendaList.first()
     Row(
         modifier = Modifier
             .padding(5.dp)
@@ -127,7 +124,7 @@ fun OutfitCardPreview() {
     val clothelist = ClotheRepository.getAllClothes()
     JetPackComposeTheme() {
         OutfitCard(
-            clotheList = clothelist
+            prendaList = clothelist
         )
     }
 }

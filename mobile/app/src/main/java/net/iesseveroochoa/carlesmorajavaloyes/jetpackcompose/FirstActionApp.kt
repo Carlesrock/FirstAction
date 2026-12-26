@@ -33,8 +33,6 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 
 @Composable
 fun FirstActionApp() {
-
-
     val backStack = rememberNavBackStack(MainOutfit)
 
     JetPackComposeTheme {
@@ -100,7 +98,9 @@ fun FirstActionApp() {
     }
 }
 
-
+/**
+ *
+ */
 @StringRes
 private fun TitleFor(key: Any): Int = when (key) {
     is MainOutfit -> R.string.main_tittle
@@ -110,12 +110,18 @@ private fun TitleFor(key: Any): Int = when (key) {
     else -> R.string.app_name
 }
 
+/**
+ *
+ */
 private val TOP_LEVEL_DESTINATIONS = listOf(
     TopLevelDestination(MainOutfit, R.string.main_tittle, R.drawable.home_icon),
     TopLevelDestination(Armario, R.string.armario_tittle, R.drawable.closet_icon),
     TopLevelDestination(Perfil, R.string.perfil_tittle, R.drawable.profile_icon)
 )
 
+/**
+ *
+ */
 private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: NavKey) {
     while (backStack.size > 1) backStack.removeLastOrNull() // Volvemos al destino de inicio...
     if (destination != MainOutfit) backStack.add(destination) // ...y ponemos encima el elegido

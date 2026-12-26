@@ -1,6 +1,5 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data
 
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Clothe
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 
 object UserRepository {
