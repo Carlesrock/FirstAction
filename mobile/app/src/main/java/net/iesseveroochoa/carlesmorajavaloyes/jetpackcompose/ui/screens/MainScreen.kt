@@ -45,7 +45,6 @@ fun MainScreen(
     //Cogemos los datos del usuario Carles
     val users = UserRepository.getAllUsers().first()
     //Cogemos la lista de ropa que tiene el usuario
-    val clotheList = ClotheRepository.getAllClothes()
     Column(
         verticalArrangement = Arrangement.Center,
         modifier = modifier
@@ -54,13 +53,13 @@ fun MainScreen(
     ) {
 
         //Saludo de bienvenida
-        Welcoming(users, modifier)
+       // Welcoming(users, modifier)
         Spacer(modifier = modifier.height(16.dp))
         //Ahora el espacio del tiempo
         WeatherCard()
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
-        OutfitCard(clotheList)
+        OutfitCard(listaPrendas)
         Spacer(modifier = modifier.height(16.dp))
         //Botón para crear otro outfit
         ButtonChangeOutfit()
@@ -70,54 +69,7 @@ fun MainScreen(
 /**
  *
  */
-@Composable
-fun Welcoming(
-    nombreUser: User,
-    modifier: Modifier
-) {
-    Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Text(
-            text = stringResource(R.string.titulo_bienvenido, " ${nombreUser.nombre}"),
-            fontSize = 30.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = modifier.padding(5.dp)
-        )
-        UserAvatar(nombreUser.nombre)
 
-    }
-}
-
-/**
- *
- */
-@Composable
-fun UserAvatar(nombre: String) {
-    val inicial = nombre
-        .trim()
-        .firstOrNull()
-        ?.uppercase()
-        ?: "?"
-
-    Box(
-        modifier = Modifier
-            .size(50.dp)
-            .clip(CircleShape)
-            .background(Color(0xFF193D50)),
-        //Clickable para ir a la página de profile
-
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = inicial,
-            color = Color.White,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
 
 
 @Preview(showBackground = true, showSystemUi = true)
