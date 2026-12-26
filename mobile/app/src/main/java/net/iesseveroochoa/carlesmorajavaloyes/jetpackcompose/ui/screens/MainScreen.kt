@@ -31,6 +31,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ButtonChangeOutfit
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherData
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 /**
@@ -40,7 +41,8 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 fun MainScreen(
     listaPrendas:List<Prenda>,
     onPrendaClick:(Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    weather: WeatherData = WeatherData()
 ) {
     //Cogemos los datos del usuario Carles
     val users = UserRepository.getAllUsers().first()
@@ -56,7 +58,7 @@ fun MainScreen(
        // Welcoming(users, modifier)
         Spacer(modifier = modifier.height(16.dp))
         //Ahora el espacio del tiempo
-        WeatherCard()
+        WeatherCard(weather = weather)
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
         OutfitCard(listaPrendas)
