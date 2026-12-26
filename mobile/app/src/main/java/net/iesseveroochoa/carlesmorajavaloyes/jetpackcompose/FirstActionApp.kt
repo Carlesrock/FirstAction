@@ -2,6 +2,7 @@ package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -69,16 +70,12 @@ fun FirstActionApp() {
                     actions = {
                         if(backStack.last()== MainOutfit){
                             UserAvatar(
-                                nombreUser = usuarioFirst.nombre
+                                nombreUser = usuarioFirst.nombre,
+                                onProfileClick = {
+                                    navigateToTopLevel(backStack, Perfil)
+                                }
                             )
-                            /*IconButton(
-                              onClick = {navigateToTopLevel(backStack, Perfil)}
-                            ){
-                                Icon(
-                                    painter = painterResource(R.drawable.profile_icon),
-                                    contentDescription = "Perfil"
-                                )
-                            }*/
+
                         }
                     }
                 )
@@ -119,7 +116,8 @@ fun FirstActionApp() {
                     }
                     entry<PrendaDetalle> {
                         DetallePrendaScreen(
-                            prendaDetail = ClotheRepository.getAllClothes().first()
+                            prendaDetail = ClotheRepository.getAllClothes().first(),
+                            onPrendaClick = {}
                         )
                     }
                     entry<Armario> {
@@ -171,7 +169,9 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
  *
  */
 @Composable
-fun UserAvatar(nombreUser: String) {
+fun UserAvatar(nombreUser: String,
+               onProfileClick:()-> Unit) {
+
     val inicial = nombreUser
         .trim()
         .firstOrNull()
@@ -182,8 +182,8 @@ fun UserAvatar(nombreUser: String) {
         modifier = Modifier
             .size(50.dp)
             .clip(CircleShape)
-            .background(Color(0xFF193D50)),
-        //Clickable para ir a la página de profile
+            .background(Color(0xFF193D50))
+            .clickable(onClick =onProfileClick ),
 
         contentAlignment = Alignment.Center
     ) {

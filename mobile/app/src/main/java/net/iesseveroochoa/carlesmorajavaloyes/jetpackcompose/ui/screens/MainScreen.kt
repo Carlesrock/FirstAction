@@ -61,16 +61,15 @@ fun MainScreen(
         WeatherCard(weather = weather)
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
-        OutfitCard(listaPrendas)
+        OutfitCard(listaPrendas,
+            onPrendaClick= {})
         Spacer(modifier = modifier.height(16.dp))
         //Botón para crear otro outfit
         ButtonChangeOutfit()
     }
 }
 
-/**
- *
- */
+
 
 
 

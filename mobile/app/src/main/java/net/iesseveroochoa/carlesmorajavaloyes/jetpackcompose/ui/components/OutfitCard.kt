@@ -30,6 +30,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 @Composable
 fun OutfitCard(
     prendaList: List<Prenda>,
+    onPrendaClick:() -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -124,7 +125,8 @@ fun OutfitCardPreview() {
     val clothelist = ClotheRepository.getAllClothes()
     JetPackComposeTheme() {
         OutfitCard(
-            prendaList = clothelist
+            prendaList = clothelist,
+            onPrendaClick = {}
         )
     }
 }

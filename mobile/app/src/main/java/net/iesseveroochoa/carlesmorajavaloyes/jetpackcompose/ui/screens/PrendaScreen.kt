@@ -8,8 +8,11 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 @Composable
 fun DetallePrendaScreen(
     prendaDetail: Prenda,
+    onPrendaClick:() -> Unit,
     modifier: Modifier = Modifier
 ){
+
+
 
 }
 
