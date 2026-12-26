@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -32,6 +33,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
@@ -48,7 +50,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 @Composable
 fun FirstActionApp() {
     val backStack = rememberNavBackStack(MainOutfit)
-
+    val usuarioFirst = UserRepository.getAllUsers().first()
     JetPackComposeTheme {
         //Topbar
         Scaffold(
@@ -62,6 +64,21 @@ fun FirstActionApp() {
                     navigationIcon = {
                         if (backStack.size > 1) {
                             BackButton(onClick = { backStack.removeLastOrNull() })
+                        }
+                    },
+                    actions = {
+                        if(backStack.last()== MainOutfit){
+                            UserAvatar(
+                                nombreUser = usuarioFirst.nombre
+                            )
+                            /*IconButton(
+                              onClick = {navigateToTopLevel(backStack, Perfil)}
+                            ){
+                                Icon(
+                                    painter = painterResource(R.drawable.profile_icon),
+                                    contentDescription = "Perfil"
+                                )
+                            }*/
                         }
                     }
                 )
@@ -149,35 +166,13 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
     if (destination != MainOutfit) backStack.add(destination) // ...y ponemos encima el elegido
 }
 
-/**
- *
- */
-@Composable
-fun Welcoming(
-    nombreUser: User,
-    modifier: Modifier
-) {
-    Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Text(
-            text = stringResource(R.string.titulo_bienvenido, " ${nombreUser.nombre}"),
-            fontSize = 30.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = modifier.padding(5.dp)
-        )
-        UserAvatar(nombreUser.nombre)
-
-    }
-}
 
 /**
  *
  */
 @Composable
-fun UserAvatar(nombre: String) {
-    val inicial = nombre
+fun UserAvatar(nombreUser: String) {
+    val inicial = nombreUser
         .trim()
         .firstOrNull()
         ?.uppercase()
