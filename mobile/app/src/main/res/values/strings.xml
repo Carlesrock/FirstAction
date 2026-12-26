@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">JetPackCompose</string>
+    <string name="app_name">FirstAction</string>
 
     <string name="nav_inicio">Inicio</string>
     <string name="nav_armario">Armario</string>
@@ -41,6 +41,14 @@
 
     <string name="subtitulo_foto">Haz una foto a la prenda para identificarla en tu armario</string>
     <string name="button_continuar">Continuar</string>
+
+
+
+    <string name="back">volver</string>
+    <string name="main_tittle">Tu outfit listo </string>
+    <string name="armario_tittle">Armario</string>
+    <string name="perfil_tittle">Perfil</string>
+    <string name="detallePrenda_tittle">Detalle de la prenda</string>
 
 
 </resources>

@@ -53,13 +53,13 @@ fun MainScreen(
 
         //Saludo de bienvenida
         Welcoming(users, modifier)
-        Spacer(modifier = modifier.height(16.dp))
+        Spacer(modifier = modifier.height(8.dp))
         //Ahora el espacio del tiempo
         WeatherCard()
-        Spacer(modifier = modifier.height(16.dp))
+        Spacer(modifier = modifier.height(8.dp))
         //Ahora mostramos los outfit de hoy
         OutfitCard(clotheList)
-        Spacer(modifier = modifier.height(16.dp))
+        Spacer(modifier = modifier.height(8.dp))
         //Botón para crear otro outfit
         ButtonChangeOutfit()
     }
