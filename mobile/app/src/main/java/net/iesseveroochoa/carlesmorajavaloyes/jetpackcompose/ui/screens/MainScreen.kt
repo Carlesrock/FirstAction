@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -33,6 +34,8 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.Outfi
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherData
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.Typography
+import okhttp3.internal.notifyAll
 
 /**
  *
@@ -54,9 +57,8 @@ fun MainScreen(
             .fillMaxSize()
     ) {
 
-        //Saludo de bienvenida
        // Welcoming(users, modifier)
-        Spacer(modifier = modifier.height(16.dp))
+        //Spacer(modifier = modifier.height(16.dp))
         //Ahora el espacio del tiempo
         WeatherCard(weather = weather)
         Spacer(modifier = modifier.height(16.dp))
@@ -65,7 +67,7 @@ fun MainScreen(
             onPrendaClick= {})
         Spacer(modifier = modifier.height(16.dp))
         //Botón para crear otro outfit
-        ButtonChangeOutfit()
+       // ButtonChangeOutfit()
     }
 }
 
