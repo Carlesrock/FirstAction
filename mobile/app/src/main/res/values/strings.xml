@@ -64,5 +64,7 @@
     <string name="impermeable">Impermeable</string>
     <string name="material_prenda">Material</string>
 
+    <string name="crear_prenda">Crear</string>
+
 
 </resources>

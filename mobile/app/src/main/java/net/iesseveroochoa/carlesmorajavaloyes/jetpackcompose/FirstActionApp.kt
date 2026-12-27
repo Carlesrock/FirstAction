@@ -42,11 +42,13 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.CrearPrenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Perfil
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.PrendaDetalle
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.TopLevelDestination
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.ClosetScreen
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.CrearPrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.DetallePrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.MainScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
@@ -66,13 +68,15 @@ fun FirstActionApp() {
                         containerColor = Color.LightGray
                     ),
                     title = {
-                        if(backStack.last() != MainOutfit) {
-                            Text(stringResource(TitleFor(backStack.last())),
+                        if (backStack.last() != MainOutfit) {
+                            Text(
+                                stringResource(TitleFor(backStack.last())),
                                 textAlign = TextAlign.Left,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 30.sp)
+                                fontSize = 30.sp
+                            )
 
-                        }else{
+                        } else {
                             UserAvatar(
                                 user = usuarioFirst,
                                 onProfileClick = {
@@ -86,7 +90,7 @@ fun FirstActionApp() {
                             BackButton(onClick = { backStack.removeLastOrNull() })
                         }
                     },
-                  //  modifier = Modifier.background(Color.Red )
+                    //  modifier = Modifier.background(Color.Red )
 
                 )
             },
@@ -121,19 +125,27 @@ fun FirstActionApp() {
                         MainScreen(
                             listaPrendas = ClotheRepository.getAllClothes(),
                             onPrendaClick = { e -> backStack.add(PrendaDetalle(e)) }
-                           
+
                         )
                     }
                     entry<PrendaDetalle> {
                         DetallePrendaScreen(
                             prendaDetail = ClotheRepository.getAllClothes().first(),
-                            onPrendaClick = {  navigateToTopLevel(backStack, PrendaDetalle(prendaId = it.prendaId))}
+                            onPrendaClick = {
+                                navigateToTopLevel(
+                                    backStack,
+                                    PrendaDetalle(prendaId = it.prendaId)
+                                )
+                            }
                         )
                     }
                     entry<Armario> {
                         ClosetScreen(
 
                         )
+                    }
+                    entry<CrearPrenda> {
+                        CrearPrendaScreen()
                     }
 
                 }
@@ -160,8 +172,8 @@ private fun TitleFor(key: Any): Int = when (key) {
  */
 private val TOP_LEVEL_DESTINATIONS = listOf(
     TopLevelDestination(MainOutfit, R.string.main_tittle, R.drawable.home_icon),
+    TopLevelDestination(CrearPrenda, R.string.crear_prenda, R.drawable.addprenda_icon),
     TopLevelDestination(Armario, R.string.armario_tittle, R.drawable.closet_icon),
-    TopLevelDestination(Perfil, R.string.perfil_tittle, R.drawable.profile_icon)
 )
 
 /**
@@ -177,15 +189,17 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
  *
  */
 @Composable
-fun UserAvatar(user: User,
-               onProfileClick:()-> Unit,
-               modifier: Modifier = Modifier
+fun UserAvatar(
+    user: User,
+    onProfileClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
 
     Row(
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.padding(10.dp)
+        modifier = modifier
+            .padding(10.dp)
             .fillMaxWidth()
 
     ) {
@@ -193,7 +207,8 @@ fun UserAvatar(user: User,
         AsyncImage(
             model = user.fotoPerfil,
             contentDescription = user.nombre,
-            modifier = Modifier.size(50.dp)
+            modifier = Modifier
+                .size(50.dp)
                 .clip(RoundedCornerShape(25.dp))
                 .clickable(onClick = onProfileClick),
 
@@ -201,7 +216,7 @@ fun UserAvatar(user: User,
         //Texto de bienvenida
         Spacer(modifier = modifier.width(10.dp))
         Text(
-            text = stringResource(R.string.titulo_bienvenido,user.nombre),
+            text = stringResource(R.string.titulo_bienvenido, user.nombre),
             fontWeight = FontWeight.Bold,
             fontSize = 30.sp
         )
@@ -209,14 +224,13 @@ fun UserAvatar(user: User,
         IconButton(
             onClick = {},
 
-        ){
+            ) {
             Icon(
                 painter = painterResource(R.drawable.notifiaction_icon),
                 contentDescription = "Notification",
 
-            )
+                )
         }
-
 
 
     }

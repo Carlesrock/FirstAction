@@ -14,6 +14,11 @@ data class PrendaDetalle(val prendaId: Int): NavKey
 @Serializable
 data object Perfil: NavKey
 
+
+@Serializable
+data object CrearPrenda: NavKey
+
+
 @Serializable
 data object Armario: NavKey
 
