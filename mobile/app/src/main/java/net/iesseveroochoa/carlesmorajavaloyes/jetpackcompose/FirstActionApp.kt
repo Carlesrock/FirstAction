@@ -76,7 +76,7 @@ fun FirstActionApp() {
                             UserAvatar(
                                 user = usuarioFirst,
                                 onProfileClick = {
-                                    navigateToTopLevel(backStack, Perfil)
+                                    navigateToTopLevel(backStack, Armario)
                                 }
                             )
                         }
