@@ -1,5 +1,6 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,16 +42,22 @@ fun OutfitCard(
                 .fillMaxWidth()
                 .padding(5.dp)
                 //clickable
+                .clickable(onClick = onPrendaClick)
         ) {
+            if(prendaList.isEmpty()){
+                //Metemos unas imagenes y además se muestre que esta vacío
+            }else{
+                //Llamamos 4 veces al componente para crear el este
+                ClothePart(prendaList)
+                Spacer(modifier = Modifier.height(16.dp))
+                ClothePart(prendaList)
+                Spacer(modifier = Modifier.height(16.dp))
+                ClothePart(prendaList)
+                Spacer(modifier = Modifier.height(16.dp))
+                ClothePart(prendaList)
 
-            //Llamamos 4 veces al componente para crear el este
-            ClothePart(prendaList)
-            Spacer(modifier = Modifier.height(16.dp))
-            ClothePart(prendaList)
-            Spacer(modifier = Modifier.height(16.dp))
-            ClothePart(prendaList)
-            Spacer(modifier = Modifier.height(16.dp))
-            ClothePart(prendaList)
+            }
+
 
         }
     }

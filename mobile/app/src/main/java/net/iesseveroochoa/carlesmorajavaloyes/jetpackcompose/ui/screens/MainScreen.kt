@@ -9,12 +9,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.CalendarCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherData
@@ -30,8 +36,13 @@ fun MainScreen(
     modifier: Modifier = Modifier,
     weather: WeatherData = WeatherData()
 ) {
-
+    //Estado del scroll
     val scrollState = rememberScrollState()
+
+    //Estado del outfit
+    var outfitState by remember { mutableStateOf(false) }
+
+
 
     //Cogemos los datos del usuario Carles
     val users = UserRepository.getAllUsers().first()
@@ -42,13 +53,12 @@ fun MainScreen(
             .padding(10.dp)
             .fillMaxSize()
             //Hacer Scroll vertical
-
             .verticalScroll(
                 state = scrollState
             )
     ) {
         //En la parte de calendario, horizontal scroll
-
+        CalendarCard()
         //Ahora el espacio del tiempo
         WeatherCard(weather = weather)
         Spacer(modifier = modifier.height(16.dp))
@@ -58,7 +68,7 @@ fun MainScreen(
 
             })
         Spacer(modifier = modifier.height(16.dp))
-        //Botón para crear otro outfit
+        //Botón para crear otro outfit lo voy a meter de forma más incognito
        // ButtonChangeOutfit()
     }
 }
