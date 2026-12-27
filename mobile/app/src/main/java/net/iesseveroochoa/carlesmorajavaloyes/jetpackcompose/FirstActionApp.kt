@@ -45,6 +45,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.Ubica
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.CrearPrenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Notificacion
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Perfil
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.PrendaDetalle
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.TopLevelDestination
@@ -52,6 +53,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.ClosetSc
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.CrearPrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.DetallePrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.MainScreen
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.NotificationScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 @Composable
@@ -82,6 +84,9 @@ fun FirstActionApp() {
                                 user = usuarioFirst,
                                 onProfileClick = {
                                     navigateToTopLevel(backStack, Armario)
+                                },
+                                onNotificationClick = {
+                                    navigateToTopLevel(backStack, Notificacion)
                                 }
                             )
                         }
@@ -148,6 +153,9 @@ fun FirstActionApp() {
                     entry<CrearPrenda> {
                         CrearPrendaScreen()
                     }
+                    entry<Notificacion>{
+                        NotificationScreen()
+                    }
 
                 }
 
@@ -193,6 +201,7 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
 fun UserAvatar(
     user: User,
     onProfileClick: () -> Unit,
+    onNotificationClick:() -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -230,9 +239,8 @@ fun UserAvatar(
 
         Spacer(modifier = modifier.weight(1f))
         IconButton(
-            onClick = {},
-
-            ) {
+            onClick = onNotificationClick
+        ) {
             Icon(
                 painter = painterResource(R.drawable.notifiaction_icon),
                 contentDescription = "Notification",
