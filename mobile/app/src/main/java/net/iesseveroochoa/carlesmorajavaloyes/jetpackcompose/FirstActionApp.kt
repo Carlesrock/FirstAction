@@ -22,6 +22,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +68,9 @@ fun FirstActionApp() {
             modifier = Modifier.fillMaxSize(),
             topBar = {
                 TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.LightGray
+                    ),
                     title = {
                         if(backStack.last() != MainOutfit) {
                             Text(stringResource(TitleFor(backStack.last())),
@@ -88,7 +92,7 @@ fun FirstActionApp() {
                             BackButton(onClick = { backStack.removeLastOrNull() })
                         }
                     },
-                    modifier = Modifier.background(Color.Gray  )
+                  //  modifier = Modifier.background(Color.Red )
 
                 )
             },
