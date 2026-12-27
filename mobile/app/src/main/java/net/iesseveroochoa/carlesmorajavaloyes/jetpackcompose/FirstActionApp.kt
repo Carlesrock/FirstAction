@@ -1,11 +1,8 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose
 
-import android.widget.Space
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,18 +40,16 @@ import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Perfil
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.PrendaDetalle
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.TopLevelDestination
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.ClosetScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.DetallePrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.MainScreen
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.ProfileScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.backgroundColorIntro
 
 @Composable
 fun FirstActionApp() {
@@ -141,9 +135,7 @@ fun FirstActionApp() {
 
                         )
                     }
-                    entry<Perfil> {
-                        ProfileScreen()
-                    }
+
                 }
 
             )
