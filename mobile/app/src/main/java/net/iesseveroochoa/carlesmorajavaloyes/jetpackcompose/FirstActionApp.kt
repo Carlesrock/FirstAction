@@ -1,15 +1,20 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose
 
+import android.widget.Space
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
@@ -34,6 +39,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
@@ -48,6 +54,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.DetalleP
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.MainScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.ProfileScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.backgroundColorIntro
 
 @Composable
 fun FirstActionApp() {
@@ -57,31 +64,32 @@ fun FirstActionApp() {
         //Topbar
         Scaffold(
             containerColor = Color.Transparent,
+            modifier = Modifier.fillMaxSize(),
             topBar = {
                 TopAppBar(
                     title = {
-                        Text(stringResource(TitleFor(backStack.last())),
-                            textAlign = TextAlign.Left,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 30.sp)
+                        if(backStack.last() != MainOutfit) {
+                            Text(stringResource(TitleFor(backStack.last())),
+                                textAlign = TextAlign.Left,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 30.sp)
 
+                        }else{
+                            UserAvatar(
+                                user = usuarioFirst,
+                                onProfileClick = {
+                                    navigateToTopLevel(backStack, Perfil)
+                                }
+                            )
+                        }
                     },
                     navigationIcon = {
                         if (backStack.size > 1) {
                             BackButton(onClick = { backStack.removeLastOrNull() })
                         }
                     },
-                    actions = {
-                        if(backStack.last()== MainOutfit){
-                            UserAvatar(
-                                nombreUser = usuarioFirst.nombre,
-                                onProfileClick = {
-                                    navigateToTopLevel(backStack, Perfil)
-                                }
-                            )
+                    modifier = Modifier.background(Color.Gray  )
 
-                        }
-                    }
                 )
             },
             bottomBar = {
@@ -121,7 +129,7 @@ fun FirstActionApp() {
                     entry<PrendaDetalle> {
                         DetallePrendaScreen(
                             prendaDetail = ClotheRepository.getAllClothes().first(),
-                            onPrendaClick = {}
+                            onPrendaClick = {  navigateToTopLevel(backStack, PrendaDetalle(prendaId = it.prendaId))}
                         )
                     }
                     entry<Armario> {
@@ -173,31 +181,50 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
  *
  */
 @Composable
-fun UserAvatar(nombreUser: String,
-               onProfileClick:()-> Unit) {
+fun UserAvatar(user: User,
+               onProfileClick:()-> Unit,
+               modifier: Modifier = Modifier
+) {
 
-    val inicial = nombreUser
-        .trim()
-        .firstOrNull()
-        ?.uppercase()
-        ?: "?"
+    Row(
+        horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.padding(10.dp)
+            .fillMaxWidth()
 
-    Box(
-        modifier = Modifier
-            .size(50.dp)
-            .clip(CircleShape)
-            .background(Color(0xFF193D50))
-            .clickable(onClick =onProfileClick ),
-
-        contentAlignment = Alignment.Center
     ) {
+        //Foto de la prenda
+        AsyncImage(
+            model = user.fotoPerfil,
+            contentDescription = user.nombre,
+            modifier = Modifier.size(50.dp)
+                .clip(RoundedCornerShape(25.dp))
+                .clickable(onClick = onProfileClick),
+
+            )
+        //Texto de bienvenida
+        Spacer(modifier = modifier.width(10.dp))
         Text(
-            text = inicial,
-            color = Color.White,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
+            text = stringResource(R.string.titulo_bienvenido,user.nombre),
+            fontWeight = FontWeight.Bold,
+            fontSize = 30.sp
         )
+        Spacer(modifier = modifier.weight(1f))
+        IconButton(
+            onClick = {},
+
+        ){
+            Icon(
+                painter = painterResource(R.drawable.notifiaction_icon),
+                contentDescription = "Notification",
+
+            )
+        }
+
+
+
     }
+
 }
 
 
