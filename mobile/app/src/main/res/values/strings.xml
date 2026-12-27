@@ -67,4 +67,9 @@
     <string name="crear_prenda">Crear</string>
 
 
+    <!--UbicacionCard.kt-->
+    <string name="name_ciudad">%s</string>
+    <string name="name_pais">%s</string>
+
+
 </resources>

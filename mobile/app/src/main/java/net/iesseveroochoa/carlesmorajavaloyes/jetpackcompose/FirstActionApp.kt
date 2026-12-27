@@ -41,6 +41,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheReposito
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.UbicacionCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.CrearPrenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
@@ -208,7 +209,7 @@ fun UserAvatar(
             model = user.fotoPerfil,
             contentDescription = user.nombre,
             modifier = Modifier
-                .size(50.dp)
+                .size(30.dp)
                 .clip(RoundedCornerShape(25.dp))
                 .clickable(onClick = onProfileClick),
 
@@ -218,8 +219,15 @@ fun UserAvatar(
         Text(
             text = stringResource(R.string.titulo_bienvenido, user.nombre),
             fontWeight = FontWeight.Bold,
-            fontSize = 30.sp
+            fontSize = 20.sp
         )
+        Spacer(modifier =modifier.width(15.dp))
+        //Meto la localización de la persona
+        UbicacionCard()
+
+
+
+
         Spacer(modifier = modifier.weight(1f))
         IconButton(
             onClick = {},
