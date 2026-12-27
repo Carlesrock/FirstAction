@@ -26,5 +26,6 @@ data object Notificacion: NavKey
 @Serializable
 data object Armario: NavKey
 
-
+@Serializable
+data object Ubicacion: NavKey
 

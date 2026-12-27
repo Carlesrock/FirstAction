@@ -49,11 +49,13 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Notif
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Perfil
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.PrendaDetalle
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.TopLevelDestination
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Ubicacion
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.ClosetScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.CrearPrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.DetallePrendaScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.MainScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.NotificationScreen
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens.UbicacionScreen
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 @Composable
@@ -156,6 +158,11 @@ fun FirstActionApp() {
                     entry<Notificacion>{
                         NotificationScreen()
                     }
+                    entry<Ubicacion>{
+                        UbicacionScreen(
+
+                        )
+                    }
 
                 }
 
@@ -231,8 +238,7 @@ fun UserAvatar(
             fontSize = 20.sp
         )
         Spacer(modifier =modifier.width(15.dp))
-        //Meto la localización de la persona
-        UbicacionCard()
+
 
 
 

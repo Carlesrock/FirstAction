@@ -22,6 +22,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.CalendarCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.UbicacionCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherData
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
@@ -59,7 +60,10 @@ fun MainScreen(
     ) {
         //En la parte de calendario, horizontal scroll
         CalendarCard()
+        //Meto la localización de la persona
+        UbicacionCard()
         //Ahora el espacio del tiempo
+
         WeatherCard(weather = weather)
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy
