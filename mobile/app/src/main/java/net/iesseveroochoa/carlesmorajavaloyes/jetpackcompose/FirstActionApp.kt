@@ -160,7 +160,7 @@ fun FirstActionApp() {
                     }
                     entry<Ubicacion>{
                         UbicacionScreen(
-
+                            //Ta raro debería de llamar a un dropdown no a otra pantala
                         )
                     }
 

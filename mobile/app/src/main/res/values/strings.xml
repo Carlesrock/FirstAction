@@ -72,4 +72,10 @@
     <string name="name_pais">%s</string>
 
 
+
+    <!--CalendarCard.kt -->
+    <string name="dia_letra">%s</string>
+    <string name="dia_numero">%s</string>
+
+
 </resources>

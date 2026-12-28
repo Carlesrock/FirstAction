@@ -59,7 +59,9 @@ fun MainScreen(
             )
     ) {
         //En la parte de calendario, horizontal scroll
-        CalendarCard()
+
+
+
         //Meto la localización de la persona
         UbicacionCard()
         //Ahora el espacio del tiempo
