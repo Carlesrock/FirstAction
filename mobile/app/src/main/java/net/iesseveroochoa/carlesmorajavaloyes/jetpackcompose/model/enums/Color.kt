@@ -1,4 +1,4 @@
-package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
+package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums
 
 enum class Color {
     AMARILLO,

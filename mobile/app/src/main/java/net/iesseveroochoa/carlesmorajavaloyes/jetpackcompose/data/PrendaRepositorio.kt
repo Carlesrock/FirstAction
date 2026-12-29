@@ -1,16 +1,16 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data
 
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Categorias
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Color
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Color
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.DetalleCuidado
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Estacion
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Estado
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Etiqueta
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estacion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estado
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Etiqueta
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Marca
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Material
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Ocasion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Material
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Ocasion
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Talla
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Talla
 import java.time.LocalDate
 
 object PrendaRepositorio {

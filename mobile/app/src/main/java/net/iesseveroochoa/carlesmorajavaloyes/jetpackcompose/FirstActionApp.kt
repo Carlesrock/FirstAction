@@ -163,9 +163,7 @@ fun FirstActionApp() {
                         )
                     }
                     entry<Armario> {
-                        ClosetScreen(
-
-                        )
+                        ClosetScreen()
                     }
                     entry<CrearPrenda> {
                         CrearPrendaScreen()

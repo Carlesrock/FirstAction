@@ -1,5 +1,9 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estacion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estilo
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Etiqueta
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Ocasion
 import java.time.LocalDateTime
 
 

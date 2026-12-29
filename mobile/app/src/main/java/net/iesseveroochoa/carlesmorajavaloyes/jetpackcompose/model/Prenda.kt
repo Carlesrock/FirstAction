@@ -1,5 +1,12 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Color
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estacion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estado
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Etiqueta
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Material
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Ocasion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Talla
 import java.time.LocalDate
 
 /**

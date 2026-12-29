@@ -1,10 +1,10 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data
 
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Estacion
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Estilo
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Etiqueta
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Ocasion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estacion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estilo
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Etiqueta
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Ocasion
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import java.time.LocalDateTime
 
