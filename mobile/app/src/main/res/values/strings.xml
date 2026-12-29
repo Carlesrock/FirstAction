@@ -64,6 +64,15 @@
     <string name="impermeable">Impermeable</string>
     <string name="material_prenda">Material</string>
 
+    <!--ClosetScreen.kt-->
+    <string name="ropa_opcion">Prendas %d</string>
+    <string name="conjunto_opcion">Outfits %d</string>
+    <string name="filtro_nombre">%d</string>
+    <string name="buscador">Buscar</string>
+    <string name="prenda_o_conjunto">%d</string>
+    <string name="cant_prenda_o_conjunto">%d</string>
+
+
     <string name="crear_prenda">Crear</string>
 
 
@@ -76,6 +85,9 @@
     <!--CalendarCard.kt -->
     <string name="dia_letra">%s</string>
     <string name="dia_numero">%s</string>
+
+    <!--NotificacionScreen.kt -->
+    <string name="titulo_notificacion">Notificaciones</string>
 
 
 

@@ -15,5 +15,5 @@ fun cargarCategoriaJSON(context: Context):List<Categorias>{
     val jsonFile = context.assets.open("categorias.json")
         .bufferedReader()
         .use { it.readText() }
-    return Json.decodeFromString(jsonFile)
+    return Json.decodeFromString(jsonFile)//TODO() Necesito utilizar el método y guardar los datos de categorias.json y Marcas.json
 }

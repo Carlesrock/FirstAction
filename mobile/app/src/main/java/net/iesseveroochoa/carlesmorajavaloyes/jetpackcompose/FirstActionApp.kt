@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -38,6 +37,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import coil3.compose.AsyncImage
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ConjuntoRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UsuarioRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
@@ -73,18 +73,14 @@ fun FirstActionApp() {
                         containerColor = Color.LightGray
                     ),
                     title = {
-                        if (backStack.last() != MainOutfit ) {
+                        if (backStack.last() != MainOutfit) {
                             Text(
                                 stringResource(TitleFor(backStack.last())),
                                 textAlign = TextAlign.Left,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 30.sp
                             )
-                        }
-
-
-
-                        else {
+                        } else {
                             PerfilIcon(
                                 usuario = usuarioFirst,
                                 onProfileClick = {}//TODO() Nav Lateral perfil
@@ -106,7 +102,7 @@ fun FirstActionApp() {
                         }
                     },
                     actions = {
-                        if(backStack.last() == Armario){
+                        if (backStack.last() == Armario) {
                             PerfilIcon(
                                 usuario = usuarioFirst,
                                 onProfileClick = {}//TODO() Nav Lateral perfil
@@ -144,14 +140,14 @@ fun FirstActionApp() {
                 modifier = Modifier.padding(innerpadding),
                 entryProvider = entryProvider {
                     entry<MainOutfit> {
-                        MainScreen(
+                        MainScreen(//TODO()
                             listaPrendas = PrendaRepositorio.getAllClothes(),
                             onPrendaClick = { e -> backStack.add(PrendaDetalle(e)) }
 
                         )
                     }
                     entry<PrendaDetalle> {
-                        DetallePrendaScreen(
+                        DetallePrendaScreen(//TODO()
                             prendaDetail = PrendaRepositorio.getAllClothes().first(),
                             onPrendaClick = {
                                 navigateToTopLevel(
@@ -162,16 +158,20 @@ fun FirstActionApp() {
                         )
                     }
                     entry<Armario> {
-                        ClosetScreen()
+                        ClosetScreen(//TODO()
+                            listaPrenda = PrendaRepositorio.getAllClothes(),
+                            listaConjunto = ConjuntoRepositorio.getAllOutfits()
+                        )
                     }
                     entry<CrearPrenda> {
-                        CrearPrendaScreen()
+                        CrearPrendaScreen()//TODO()
                     }
                     entry<Notificacion> {
-                        NotificationScreen()
+                        NotificationScreen()//TODO()
                     }
                     entry<Ubicacion> {
                         UbicacionScreen(
+                            //TODO() HABRÁ un POP UP o irá relacionado con el WeatherCard()
                             //Ta raro debería de llamar a un dropdown no a otra pantala
                         )
                     }
@@ -192,6 +192,7 @@ private fun TitleFor(key: Any): Int = when (key) {
     is Armario -> R.string.armario_tittle
     is Perfil -> R.string.perfil_tittle
     is PrendaDetalle -> R.string.detallePrenda_tittle
+    is Notificacion -> R.string.titulo_notificacion
     else -> R.string.app_name
 }
 
@@ -243,7 +244,9 @@ fun BienvenidaTexto(
     }
 }
 
-
+/**
+ *
+ */
 @Composable
 fun PerfilIcon(
     usuario: Usuario,
@@ -269,8 +272,10 @@ fun PerfilIcon(
     }
 }
 
+/**
+ *
+ */
 @Composable
-
 fun NotificacionIcon(
     onNotificationClick: () -> Unit,
     modifier: Modifier = Modifier
