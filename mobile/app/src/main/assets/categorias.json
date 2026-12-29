@@ -1,0 +1,22 @@
+[
+  {
+    "parte": "ARRIBA",
+    "nombre": "Parte de arriba",
+    "tipos": ["CAMISA", "CAMISETA", "POLO", "SUDADERA", "JERSEY"]
+  },
+  {
+    "parte": "ABAJO",
+    "nombre": "Parte de abajo",
+    "tipos": ["VAQUEROS", "PANTALON", "PANTALON_CORTO", "CHANDAL", "FALDA"]
+  },
+  {
+    "parte": "CALZADO",
+    "nombre": "Calzado",
+    "tipos": ["ZAPATILLAS", "ZAPATOS", "BOTAS", "SANDALIAS"]
+  },
+  {
+    "parte": "ABRIGO",
+    "nombre": "Abrigo",
+    "tipos": ["CHAQUETA", "ABRIGO_LARGO", "CHUBASQUERO", "CAZADORA"]
+  }
+]
