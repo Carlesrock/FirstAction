@@ -1,6 +1,7 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
 import android.content.Context
+import kotlinx.serialization.json.Json
 
 
 //Utilizo un json
@@ -15,7 +16,7 @@ fun cargarCategoriaJSON(context: Context):List<Categorias>{
     val jsonFile = context.assets.open("categorias.json")
         .bufferedReader()
         .use { it.readText() }
-    return Json
+    return Json.decodeFromString(jsonFile)
 }
 
 
