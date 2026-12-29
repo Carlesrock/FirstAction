@@ -81,11 +81,17 @@ fun FirstActionApp() {
                             )
 
                         } else {
-                            UserAvatar(
+
+                            PerfilIcon(
                                 usuario = usuarioFirst,
-                                onProfileClick = {
-                                    navigateToTopLevel(backStack, Armario)
-                                },
+                                onProfileClick = {}//TODO() Nav Lateral perfil
+                            )
+                            BienvenidaTexto(
+                                usuario = usuarioFirst,
+
+                                )
+
+                            NotificacionIcon(
                                 onNotificationClick = {
                                     navigateToTopLevel(backStack, Notificacion)
                                 }
@@ -95,11 +101,21 @@ fun FirstActionApp() {
                     navigationIcon = {
                         if (backStack.size > 1) {
                             BackButton(onClick = { backStack.removeLastOrNull() })
+                            if (backStack.last() == Armario) {
+                                BienvenidaTexto(
+                                    usuario = usuarioFirst,
+
+                                    )
+                                PerfilIcon(
+                                    usuario = usuarioFirst,
+                                    onProfileClick = {}//TODO() Nav Lateral perfil
+
+                                )
+                            }
                         }
                     },
-                    //  modifier = Modifier.background(Color.Red )
 
-                )
+                    )
             },
             bottomBar = {
                 val current = backStack.last { key -> TOP_LEVEL_DESTINATIONS.any { it.key == key } }
@@ -154,10 +170,10 @@ fun FirstActionApp() {
                     entry<CrearPrenda> {
                         CrearPrendaScreen()
                     }
-                    entry<Notificacion>{
+                    entry<Notificacion> {
                         NotificationScreen()
                     }
-                    entry<Ubicacion>{
+                    entry<Ubicacion> {
                         UbicacionScreen(
                             //Ta raro debería de llamar a un dropdown no a otra pantala
                         )
@@ -204,13 +220,64 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
  *
  */
 @Composable
-fun UserAvatar(
+fun BienvenidaTexto(
     usuario: Usuario,
-    onProfileClick: () -> Unit,
-    onNotificationClick:() -> Unit,
     modifier: Modifier = Modifier
 ) {
 
+    Row(
+        horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .padding(20.dp)
+            .fillMaxWidth()
+
+    ) {
+
+        //Texto de bienvenida
+        Spacer(modifier = modifier.width(60.dp))
+        Text(
+            text = stringResource(R.string.titulo_bienvenido, usuario.nombre),
+            fontWeight = FontWeight.Bold,
+            fontSize = 25.sp
+        )
+        Spacer(modifier = modifier.width(15.dp))
+
+    }
+}
+
+
+@Composable
+fun PerfilIcon(
+    usuario: Usuario,
+    onProfileClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .padding(20.dp)
+            .fillMaxWidth()
+    ) {
+        //Foto de la prenda
+        AsyncImage(
+            model = usuario.fotoPerfil,
+            contentDescription = usuario.nombre,
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(25.dp))
+                .clickable(onClick = onProfileClick),
+        )
+    }
+}
+
+@Composable
+
+fun NotificacionIcon(
+    onNotificationClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Row(
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
@@ -219,29 +286,6 @@ fun UserAvatar(
             .fillMaxWidth()
 
     ) {
-        //Foto de la prenda
-        AsyncImage(
-            model = usuario.fotoPerfil,
-            contentDescription = usuario.nombre,
-            modifier = Modifier
-                .size(30.dp)
-                .clip(RoundedCornerShape(25.dp))
-                .clickable(onClick = onProfileClick),
-
-            )
-        //Texto de bienvenida
-        Spacer(modifier = modifier.width(10.dp))
-        Text(
-            text = stringResource(R.string.titulo_bienvenido, usuario.nombre),
-            fontWeight = FontWeight.Bold,
-            fontSize = 20.sp
-        )
-        Spacer(modifier =modifier.width(15.dp))
-
-
-
-
-
         Spacer(modifier = modifier.weight(1f))
         IconButton(
             onClick = onNotificationClick
@@ -252,8 +296,6 @@ fun UserAvatar(
 
                 )
         }
-
-
     }
 
 }

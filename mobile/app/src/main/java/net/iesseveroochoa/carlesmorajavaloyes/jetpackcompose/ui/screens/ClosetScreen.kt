@@ -113,7 +113,7 @@ fun ClosetList(modifier: Modifier = Modifier) {
     ) {
         items(clothes) { e ->
             ClotheCard(
-                image = e.foto_prenda,
+                image = e.fotoPrenda,
                 name = e.nombre,
                 modifier = Modifier.fillMaxWidth()
             )

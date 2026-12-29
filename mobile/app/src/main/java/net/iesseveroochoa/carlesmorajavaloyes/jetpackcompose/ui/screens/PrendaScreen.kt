@@ -55,7 +55,7 @@ fun DetallePrendaScreen(
 
         //Foto de la prenda
         AsyncImage(
-            model = prendaDetail.foto_prenda,
+            model = prendaDetail.fotoPrenda,
             contentDescription = prendaDetail.nombre,
             modifier = Modifier.size(100.dp)
         )
