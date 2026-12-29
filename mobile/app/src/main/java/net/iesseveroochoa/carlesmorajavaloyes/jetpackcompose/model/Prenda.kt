@@ -1,6 +1,6 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
-import java.util.Locale
+import java.time.LocalDate
 
 /**
  * Here is where we add the properties of the object
@@ -10,22 +10,20 @@ import java.util.Locale
 
 data class Prenda(
     val id:Int,
+    val fotoPrenda:String,
     val nombre:String,
-    val usuario_id: Int,
+    val usuarioId: Int,
     val categoria: Categorias,
-    val colores: Colores,
-    val etiquetas: Estilos,
-
-
-
-  /*
-    val color: String,
-    val marca:String,
-    val rando_temperatura_id: Int,
-    val categoria_id: Int,
-    val impermeable: Boolean,
-    val estilo: Estilos,
-    val material: String,
-    val estacion: Stations,
-    val foto_prenda: String,*/
+    val color: Colores,
+    val etiqueta: Estilos,
+    val marca: Marca,
+    val talla: Tallas,
+    val precio: Double,
+    val fecha: LocalDate,
+    val estacion: Estaciones,
+    val estado: Estados,
+    val ocasion: Ocasion,
+    val comentarios: String,
+    val material: Material,
+    val detalleCuidado: DetalleCuidado
 )
