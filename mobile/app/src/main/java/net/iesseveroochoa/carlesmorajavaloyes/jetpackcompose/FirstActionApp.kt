@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -72,16 +73,18 @@ fun FirstActionApp() {
                         containerColor = Color.LightGray
                     ),
                     title = {
-                        if (backStack.last() != MainOutfit) {
+                        if (backStack.last() != MainOutfit ) {
                             Text(
                                 stringResource(TitleFor(backStack.last())),
                                 textAlign = TextAlign.Left,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 30.sp
                             )
+                        }
 
-                        } else {
 
+
+                        else {
                             PerfilIcon(
                                 usuario = usuarioFirst,
                                 onProfileClick = {}//TODO() Nav Lateral perfil
@@ -90,7 +93,6 @@ fun FirstActionApp() {
                                 usuario = usuarioFirst,
 
                                 )
-
                             NotificacionIcon(
                                 onNotificationClick = {
                                     navigateToTopLevel(backStack, Notificacion)
@@ -101,21 +103,18 @@ fun FirstActionApp() {
                     navigationIcon = {
                         if (backStack.size > 1) {
                             BackButton(onClick = { backStack.removeLastOrNull() })
-                            if (backStack.last() == Armario) {
-                                BienvenidaTexto(
-                                    usuario = usuarioFirst,
-
-                                    )
-                                PerfilIcon(
-                                    usuario = usuarioFirst,
-                                    onProfileClick = {}//TODO() Nav Lateral perfil
-
-                                )
-                            }
                         }
                     },
+                    actions = {
+                        if(backStack.last() == Armario){
+                            PerfilIcon(
+                                usuario = usuarioFirst,
+                                onProfileClick = {}//TODO() Nav Lateral perfil
+                            )
+                        }
+                    }
 
-                    )
+                )
             },
             bottomBar = {
                 val current = backStack.last { key -> TOP_LEVEL_DESTINATIONS.any { it.key == key } }
@@ -256,7 +255,7 @@ fun PerfilIcon(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .padding(20.dp)
-            .fillMaxWidth()
+
     ) {
         //Foto de la prenda
         AsyncImage(
