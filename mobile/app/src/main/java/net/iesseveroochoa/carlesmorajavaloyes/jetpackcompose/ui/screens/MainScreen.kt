@@ -58,14 +58,11 @@ fun MainScreen(
                 state = scrollState
             )
     ) {
-        //En la parte de calendario, horizontal scroll
+
+        //Acceso directo
 
 
-
-        //Meto la localización de la persona
-        UbicacionCard()
-        //Ahora el espacio del tiempo
-
+        //Tiempo del día
         WeatherCard(weather = weather)
         Spacer(modifier = modifier.height(16.dp))
         //Ahora mostramos los outfit de hoy

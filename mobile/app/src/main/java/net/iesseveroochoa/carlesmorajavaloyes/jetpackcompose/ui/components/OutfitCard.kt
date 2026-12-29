@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
@@ -25,38 +25,32 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
 @Composable
 fun OutfitCard(
-    prendaList: List<Prenda>,
+    conjunto: Conjunto,
     onPrendaClick:() -> Unit,
     modifier: Modifier = Modifier
 ) {
 
-    Card() {
+    Card(
+
+    ) {
+
         Column(
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .fillMaxWidth()
+            modifier = modifier
+                .fillMaxSize()
                 .padding(5.dp)
                 //clickable
                 .clickable(onClick = onPrendaClick)
         ) {
-            if(prendaList.isEmpty()){
-                //Metemos unas imagenes y además se muestre que esta vacío
-            }else{
-                //Llamamos 4 veces al componente para crear el este
-                ClothePart(prendaList)
-                Spacer(modifier = Modifier.height(16.dp))
-                ClothePart(prendaList)
-                Spacer(modifier = Modifier.height(16.dp))
-                ClothePart(prendaList)
-                Spacer(modifier = Modifier.height(16.dp))
-                ClothePart(prendaList)
 
-            }
+
+
 
 
         }

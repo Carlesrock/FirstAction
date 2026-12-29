@@ -1,3 +1,5 @@
+import org.gradle.internal.impldep.kotlinx.serialization.json.Json
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -72,4 +74,5 @@ dependencies {
 
     // 4. ViewModel + Navigation 3
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+
 }

@@ -39,9 +39,8 @@ import androidx.navigation3.ui.NavDisplay
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.User
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.UbicacionCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.CrearPrenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
@@ -83,7 +82,7 @@ fun FirstActionApp() {
 
                         } else {
                             UserAvatar(
-                                user = usuarioFirst,
+                                usuario = usuarioFirst,
                                 onProfileClick = {
                                     navigateToTopLevel(backStack, Armario)
                                 },
@@ -206,7 +205,7 @@ private fun navigateToTopLevel(backStack: NavBackStack<NavKey>, destination: Nav
  */
 @Composable
 fun UserAvatar(
-    user: User,
+    usuario: Usuario,
     onProfileClick: () -> Unit,
     onNotificationClick:() -> Unit,
     modifier: Modifier = Modifier
@@ -222,8 +221,8 @@ fun UserAvatar(
     ) {
         //Foto de la prenda
         AsyncImage(
-            model = user.fotoPerfil,
-            contentDescription = user.nombre,
+            model = usuario.fotoPerfil,
+            contentDescription = usuario.nombre,
             modifier = Modifier
                 .size(30.dp)
                 .clip(RoundedCornerShape(25.dp))
@@ -233,7 +232,7 @@ fun UserAvatar(
         //Texto de bienvenida
         Spacer(modifier = modifier.width(10.dp))
         Text(
-            text = stringResource(R.string.titulo_bienvenido, user.nombre),
+            text = stringResource(R.string.titulo_bienvenido, usuario.nombre),
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp
         )
