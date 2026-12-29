@@ -74,5 +74,4 @@ dependencies {
 
     // 4. ViewModel + Navigation 3
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
-
 }
