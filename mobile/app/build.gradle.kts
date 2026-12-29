@@ -74,4 +74,10 @@ dependencies {
 
     // 4. ViewModel + Navigation 3
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+
+    // 5. Retrofit + JSON
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.kotlinx.serialization.json)
+
 }
