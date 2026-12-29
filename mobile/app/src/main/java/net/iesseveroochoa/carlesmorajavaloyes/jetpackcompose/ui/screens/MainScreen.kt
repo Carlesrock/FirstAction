@@ -12,17 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UsuarioRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.CalendarCard
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.UbicacionCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.WeatherData
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
@@ -46,7 +42,7 @@ fun MainScreen(
 
 
     //Cogemos los datos del usuario Carles
-    val users = UserRepository.getAllUsers().first()
+    val users = UsuarioRepositorio.getAllUsers().first()
     //Cogemos la lista de ropa que tiene el usuario
     Column(
         verticalArrangement = Arrangement.Center,
@@ -86,7 +82,7 @@ fun MainScreenPreview() {
 
     JetPackComposeTheme {
         MainScreen(
-            listaPrendas = ClotheRepository.getAllClothes(),
+            listaPrendas = PrendaRepositorio.getAllClothes(),
             onPrendaClick = {}
         )
     }

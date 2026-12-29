@@ -8,8 +8,8 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Ocasion
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import java.time.LocalDateTime
 
-object OutfitRepository {
-    private val prendasPorId = ClotheRepository.getAllClothes().associateBy(Prenda::id)
+object ConjuntoRepositorio {
+    private val prendasPorId = PrendaRepositorio.getAllClothes().associateBy(Prenda::id)
 
     private fun getClothes(vararg ids: Int): List<Prenda> = ids.map { id ->
         requireNotNull(prendasPorId[id]) { "No existe una prenda con id $id" }

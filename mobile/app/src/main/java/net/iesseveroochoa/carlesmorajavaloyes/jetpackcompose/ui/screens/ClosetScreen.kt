@@ -1,6 +1,5 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,7 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ClotheCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 
@@ -105,7 +104,7 @@ fun ClosetList(modifier: Modifier = Modifier) {
         )
     }
 
-    val clothes = ClotheRepository.getAllClothes()
+    val clothes = PrendaRepositorio.getAllClothes()
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
         modifier = modifier.fillMaxWidth(),

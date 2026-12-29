@@ -13,7 +13,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Talla
 import java.time.LocalDate
 
-object ClotheRepository {
+object PrendaRepositorio {
     private val examplePrendas = listOf(
         Prenda(
             id = 1,

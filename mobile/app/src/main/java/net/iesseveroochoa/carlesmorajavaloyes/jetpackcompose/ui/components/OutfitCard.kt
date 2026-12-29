@@ -24,8 +24,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.OutfitRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ConjuntoRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
@@ -124,10 +124,10 @@ fun ClothePart(
 @Preview(showBackground = true)
 @Composable
 fun OutfitCardPreview() {
-    val clothelist = ClotheRepository.getAllClothes()
+    val clothelist = PrendaRepositorio.getAllClothes()
     JetPackComposeTheme() {
         OutfitCard(
-            conjunto = OutfitRepository.getAllOutfits().first(),
+            conjunto = ConjuntoRepositorio.getAllOutfits().first(),
             onPrendaClick = TODO(),
             modifier = TODO()
         )

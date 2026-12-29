@@ -37,8 +37,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import coil3.compose.AsyncImage
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UserRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UsuarioRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
@@ -60,7 +60,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 @Composable
 fun FirstActionApp() {
     val backStack = rememberNavBackStack(MainOutfit)
-    val usuarioFirst = UserRepository.getAllUsers().first()
+    val usuarioFirst = UsuarioRepositorio.getAllUsers().first()
     JetPackComposeTheme {
         //Topbar
         Scaffold(
@@ -130,14 +130,14 @@ fun FirstActionApp() {
                 entryProvider = entryProvider {
                     entry<MainOutfit> {
                         MainScreen(
-                            listaPrendas = ClotheRepository.getAllClothes(),
+                            listaPrendas = PrendaRepositorio.getAllClothes(),
                             onPrendaClick = { e -> backStack.add(PrendaDetalle(e)) }
 
                         )
                     }
                     entry<PrendaDetalle> {
                         DetallePrendaScreen(
-                            prendaDetail = ClotheRepository.getAllClothes().first(),
+                            prendaDetail = PrendaRepositorio.getAllClothes().first(),
                             onPrendaClick = {
                                 navigateToTopLevel(
                                     backStack,

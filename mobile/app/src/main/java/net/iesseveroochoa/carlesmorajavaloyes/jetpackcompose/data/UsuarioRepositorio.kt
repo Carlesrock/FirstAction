@@ -2,7 +2,7 @@ package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data
 
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
 
-object UserRepository {
+object UsuarioRepositorio {
 
     private val usuarioExample = mutableListOf(
         Usuario(
