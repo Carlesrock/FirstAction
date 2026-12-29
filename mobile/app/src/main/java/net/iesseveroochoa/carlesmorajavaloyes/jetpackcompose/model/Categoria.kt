@@ -3,7 +3,6 @@ package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 import android.content.Context
 import kotlinx.serialization.json.Json
 
-
 //Utilizo un json
 data class Categorias(
     val id: String,
@@ -18,5 +17,3 @@ fun cargarCategoriaJSON(context: Context):List<Categorias>{
         .use { it.readText() }
     return Json.decodeFromString(jsonFile)
 }
-
-

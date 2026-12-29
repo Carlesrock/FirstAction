@@ -1,3 +1,3 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
-enum class Estaciones { PRIMAVERA, VERANO, OTONO, INVIERNO}
+enum class Color{AMARILLO,AZUL,BEIS,BLANCO,BURDEOS,VERDE}

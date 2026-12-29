@@ -10,5 +10,5 @@ data class Conjunto (
     val fecha: LocalDateTime = LocalDateTime.now(),
     val prendas: List<Prenda>,
    // val ocasion:
-    val estacion: Estaciones?
+    val estacion: Estacion?
 )
