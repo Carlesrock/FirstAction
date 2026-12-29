@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ClotheRepository
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.OutfitRepository
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
@@ -73,7 +74,7 @@ fun ClothePart(
 
     ) {
         AsyncImage(
-            model = ropa.foto_prenda,
+            model = ropa.fotoPrenda,
             contentDescription = ropa.nombre,
             modifier = Modifier.size(50.dp),
             contentScale = ContentScale.Crop
@@ -126,8 +127,9 @@ fun OutfitCardPreview() {
     val clothelist = ClotheRepository.getAllClothes()
     JetPackComposeTheme() {
         OutfitCard(
-            prendaList = clothelist,
-            onPrendaClick = {}
+            conjunto = OutfitRepository.getAllOutfits().first(),
+            onPrendaClick = TODO(),
+            modifier = TODO()
         )
     }
 }

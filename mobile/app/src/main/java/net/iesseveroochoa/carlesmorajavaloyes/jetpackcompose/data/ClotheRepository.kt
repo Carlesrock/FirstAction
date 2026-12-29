@@ -1,96 +1,118 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data
 
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
-import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Stations
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Categorias
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Color
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.DetalleCuidado
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Estacion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Estado
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Etiqueta
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Marca
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Material
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Ocasion
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Talla
+import java.time.LocalDate
 
 object ClotheRepository {
-    private val examplePrendas = mutableListOf(
+    private val examplePrendas = listOf(
         Prenda(
             id = 1,
-            usuario_id = 1,
+            fotoPrenda = "https://auctions.afimg.jp/j1089432070/ya/image/j1089432070.1.jpg",
             nombre = "Camiseta básica",
-            color = "Blanco",
-            marca = "First Action",
-            rando_temperatura_id = 1,
-            categoria_id = 1,
-            impermeable = false,
-            estilo = Etiqueta.DAILYSTYLE,
-            material = "Algodón",
-            estacion = Stations.SUMMER,
-            foto_prenda = "https://auctions.afimg.jp/j1089432070/ya/image/j1089432070.1.jpg"
+            usuarioId = 1,
+            categoria = Categorias("1", "Camisetas", emptyList()),
+            color = Color.BLANCO,
+            etiqueta = Etiqueta.MANGA_CORTA,
+            marca = Marca(1, "First Action", 5),
+            talla = Talla.M,
+            precio = 19.99,
+            fecha = LocalDate.of(2024, 6, 1),
+            estacion = Estacion.VERANO,
+            estado = Estado.NUEVO,
+            ocasion = Ocasion.CINE,
+            comentario = "",
+            material = Material.ALGODON,
+            detalleCuidado = DetalleCuidado(1, "lavado", "Lavar a máquina")
         ),
         Prenda(
             id = 2,
-            usuario_id = 1,
+            fotoPrenda = "https://sakazen-online-cdn.cbpaas.net/w/assets/products/7674206010/7674206010-15-1.jpg",
             nombre = "Chaqueta vaquera",
-            color = "Negro",
-            marca = "Denim Co.",
-            rando_temperatura_id = 2,
-            categoria_id = 2,
-            impermeable = false,
-            estilo = Etiqueta.STREETSTYLE,
-            material = "Denim",
-            estacion = Stations.SPRING,
-            foto_prenda = "https://www.bing.com/images/search?view=detailV2&ccid=l8EzxXQp&id=A6D573E38EAD1586A7E37B33F48BDF3A85B9BDBE&thid=OIP.l8EzxXQpiuJQsHkhvCwiIQHaJ4&mediaurl=https%3a%2f%2fsakazen-online-cdn.cbpaas.net%2fw%2fassets%2fproducts%2f7674206010%2f7674206010-15-1.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.97c133c574298ae250b07921bc2c2221%3frik%3dvr25hTrfi%252fQzew%26pid%3dImgRaw%26r%3d0&exph=1000&expw=750&q=amiparis&FORM=IRPRST&ck=2038C09B8C14809802D22E89E023C134&selectedIndex=43&itb=0"
+            usuarioId = 1,
+            categoria = Categorias("2", "Chaquetas", emptyList()),
+            color = Color.NEGRO,
+            etiqueta = Etiqueta.CALLEJERO,
+            marca = Marca(2, "Denim Co.", 4),
+            talla = Talla.M,
+            precio = 59.99,
+            fecha = LocalDate.of(2024, 3, 15),
+            estacion = Estacion.PRIMAVERA,
+            estado = Estado.USADO,
+            ocasion = Ocasion.NOCHE,
+            comentario = "",
+            material = Material.DENIM,
+            detalleCuidado = DetalleCuidado(2, "lavado-suave", "Lavar del revés")
         ),
         Prenda(
             id = 3,
-            usuario_id = 1,
+            fotoPrenda = "https://sakazen-online-cdn.cbpaas.net/w/assets/products/7589221240/7589221240-15-2.jpg?type=img&quality=80",
             nombre = "Abrigo de lana",
-            color = "Morado",
-            marca = "North Wear",
-            rando_temperatura_id = 3,
-            categoria_id = 3,
-            impermeable = false,
-            estilo = Etiqueta.WORKSTYLE,
-            material = "Lana",
-            estacion = Stations.WINTER,
-            foto_prenda = "https://sakazen-online-cdn.cbpaas.net/w/assets/products/7589221240/7589221240-15-2.jpg?type=img&quality=80"
+            usuarioId = 1,
+            categoria = Categorias("3", "Abrigos", emptyList()),
+            color = Color.MORADO,
+            etiqueta = Etiqueta.MANGA_LARGA,
+            marca = Marca(3, "North Wear", 4),
+            talla = Talla.L,
+            precio = 119.99,
+            fecha = LocalDate.of(2023, 11, 10),
+            estacion = Estacion.INVIERNO,
+            estado = Estado.USADO,
+            ocasion = Ocasion.TRABAJO,
+            comentario = "",
+            material = Material.LANA,
+            detalleCuidado = DetalleCuidado(3, "lavado-seco", "Limpieza en seco")
         ),
         Prenda(
             id = 4,
-            usuario_id = 1,
+            fotoPrenda = "https://tse1.mm.bing.net/th/id/OIP.dGF26P2Va_GQABHlsuc-5QHaJQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
             nombre = "Chubasquero",
-            color = "Naranja",
-            marca = "Rainy Day",
-            rando_temperatura_id = 2,
-            categoria_id = 4,
-            impermeable = true,
-            estilo = Etiqueta.DAILYSTYLE,
-            material = "Poliéster",
-            estacion = Stations.AUTUMN,
-            foto_prenda = "https://tse1.mm.bing.net/th/id/OIP.dGF26P2Va_GQABHlsuc-5QHaJQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+            usuarioId = 1,
+            categoria = Categorias("4", "Chubasqueros", emptyList()),
+            color = Color.NARANJA,
+            etiqueta = Etiqueta.MANGA_LARGA,
+            marca = Marca(4, "Rainy Day", 4),
+            talla = Talla.L,
+            precio = 44.99,
+            fecha = LocalDate.of(2024, 10, 5),
+            estacion = Estacion.OTONO,
+            estado = Estado.NUEVO,
+            ocasion = Ocasion.TRABAJO,
+            comentario = "Impermeable",
+            material = Material.SINTETICO,
+            detalleCuidado = DetalleCuidado(4, "secado-aire", "Secar al aire")
         ),
         Prenda(
             id = 5,
-            usuario_id = 1,
+            fotoPrenda = "https://img.giglio.com/images/prodZoom/B89075.045_1.jpg",
             nombre = "Sudadera con capucha",
-            color = "Marrón",
-            marca = "Urban Fit",
-            rando_temperatura_id = 2,
-            categoria_id = 5,
-            impermeable = false,
-            estilo = Etiqueta.STREETSTYLE,
-            material = "Felpa de algodón",
-            estacion = Stations.AUTUMN,
-            foto_prenda = "https://www.bing.com/images/search?view=detailV2&ccid=iynsywwt&id=1AD3BB13C5B410ED373B36BFC0F12707ACDA82FF&thid=OIP.iynsywwtYGCfAmQ6HxHFRQHaJ4&mediaurl=https%3a%2f%2fimg.giglio.com%2fimages%2fprodZoom%2fB89075.045_1.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.8b29eccb0c2d60609f02643a1f11c545%3frik%3d%252f4LarAcn8cC%252fNg%26pid%3dImgRaw%26r%3d0&exph=1500&expw=1125&q=amiparis&FORM=IRPRST&ck=A1ADEF11E358977C3F7ECAEB62E45BD3&selectedIndex=9&itb=0"
+            usuarioId = 1,
+            categoria = Categorias("5", "Sudaderas", emptyList()),
+            color = Color.MARRON,
+            etiqueta = Etiqueta.CALLEJERO,
+            marca = Marca(5, "Urban Fit", 4),
+            talla = Talla.L,
+            precio = 39.99,
+            fecha = LocalDate.of(2024, 9, 20),
+            estacion = Estacion.OTONO,
+            estado = Estado.NUEVO,
+            ocasion = Ocasion.CINE,
+            comentario = "",
+            material = Material.ALGODON,
+            detalleCuidado = DetalleCuidado(5, "lavado", "Lavar a máquina")
         )
     )
 
+    fun getAllClothes(): List<Prenda> = examplePrendas
 
-    /*
-    Método for getting all the clothes
-     */
-
-    fun getAllClothes(): List<Prenda> {
-        return examplePrendas.toList()
-    }
-
-    //Method for getting a clothe by id
-    fun getClotheById(id: Int): Prenda? {
-        return examplePrendas.find { it.id == id }
-    }
-
-
+    fun getClotheById(id: Int): Prenda? = examplePrendas.firstOrNull { it.id == id }
 }

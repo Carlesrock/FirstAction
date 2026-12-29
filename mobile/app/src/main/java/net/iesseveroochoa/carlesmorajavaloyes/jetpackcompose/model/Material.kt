@@ -1,3 +1,10 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model
 
-enum class Material {ALGODOÓN,SINTÉTICO,POLIAMIDA,CUERO}
+enum class Material {
+    ALGODON,
+    SINTETICO,
+    POLIAMIDA,
+    CUERO,
+    DENIM,
+    LANA
+}
