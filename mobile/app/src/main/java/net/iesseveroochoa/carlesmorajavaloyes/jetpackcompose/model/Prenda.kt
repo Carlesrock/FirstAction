@@ -15,7 +15,7 @@ data class Prenda(
     val usuarioId: Int,
     val categoria: Categorias,
     val color: Color,
-    val etiqueta: Estilo,
+    val etiqueta: Etiqueta,
     val marca: Marca,
     val talla: Talla,
     val precio: Double,
