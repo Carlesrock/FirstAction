@@ -33,7 +33,7 @@ fun ClotheCard(
 ) {
     Card(modifier = modifier.width(100.dp)
         .clickable(onClick = onClickPrenda)) {
-        Box() {
+        Box(modifier = modifier) {
             AsyncImage(
                 model = image,
                 contentDescription = null,

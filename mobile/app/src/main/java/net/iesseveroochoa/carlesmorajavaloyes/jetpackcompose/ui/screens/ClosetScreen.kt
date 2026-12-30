@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -19,8 +18,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -29,7 +26,6 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,11 +34,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ConjuntoRepositorio
@@ -60,7 +54,7 @@ fun ClosetScreen(
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
-    var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //Falso == prenda
+    var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //prenda == false
     var prendaABuscar by rememberSaveable() { mutableStateOf("") }
 
     Column(
@@ -76,19 +70,23 @@ fun ClosetScreen(
 
         )
         Spacer(modifier = modifier.height(5.dp))
-        Row(
-            horizontalArrangement = Arrangement.Start,
-            modifier = modifier
-                .padding(5.dp)
-                .horizontalScroll(
-                    state = scrollState,
+        if (!prendaOconjunto) {
+            Row(
+                horizontalArrangement = Arrangement.Start,
+                modifier = modifier
+                    .padding(5.dp)
+                    .horizontalScroll(
+                        state = scrollState,
+                    )
+            ) {
+                FiltroPrenda(
+                    listaPrenda = PrendaRepositorio.getAllClothes()
                 )
-        ) {
-            FiltroPrenda(
-                listaPrenda = PrendaRepositorio.getAllClothes()
-            )
+            }
+            Spacer(modifier = modifier.height(5.dp))
+
         }
-        Spacer(modifier = modifier.height(5.dp))
+
         //Ahora creamos un row con un Buscador
         Row(
             horizontalArrangement = Arrangement.Start,
@@ -135,14 +133,6 @@ fun ClosetScreen(
             }
 
             //TODO() Mostrar conjuntos
-
-
-
-
-
-
-
-
         } else {
             Row(
                 horizontalArrangement = Arrangement.Start,
@@ -162,29 +152,11 @@ fun ClosetScreen(
 
         }
 
-
-        //Ahora mostramos la lista de prendas y conjuntos
-
-
-        //TopAppBar
-        Text(
-            text = "Todo lo que tienes. Infinitas combinaciones"
+        Spacer(modifier = Modifier.height(16.dp))
+        ClosetList(
+            isElegido = prendaOconjunto
         )
-        Spacer(modifier = modifier.height(16.dp))
-        //Filtros para filtrar en el armario
-        Row() {
-            FilterField("Todo 12 ")
-            FilterField("Parte de arriba")
-            FilterField("Pantalones")
-            FilterField("Zapatos")
-        }
-        //La lista de ropa que hay en el armario
-        Spacer(modifier = Modifier.height(16.dp))
-        ClosetList()
-        Spacer(modifier = Modifier.height(16.dp))
-        //Botón para crear nuevas prendas
-        ButtonAddClothe()
-        Spacer(modifier = Modifier.height(16.dp))
+
 
     }
 
@@ -268,93 +240,35 @@ fun FiltroPrenda(
 
 }
 
-
-/**
- * Se trata de un método que muestra todas las prendas que hay en el
- * armario.A partir del componente ClotheCard.kt vamos a ir añadiendo
- * la ropa dentro de la lista
- */
-
-
 @Composable
-fun ButtonAddClothe() {
-    FilledTonalButton(
-        onClick = {},
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("Añadir una prenda")
-        }
-
-
-    }
-
-
-}
-
-@Composable
-fun ClosetList(modifier: Modifier = Modifier) {
-
-    Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = modifier
-            .padding(5.dp)
-            .fillMaxWidth()
-    ) {
-        Text(
-            "Tus prendas",
-            fontWeight = FontWeight.Bold,
-            fontSize = 20.sp
-        )
-
-        Text(
-            text = "12 Prendas"
-        )
-    }
+fun ClosetList(
+    isElegido: Boolean,
+    modifier: Modifier = Modifier
+) {
 
     val clothes = PrendaRepositorio.getAllClothes()
+    val outfits = ConjuntoRepositorio.getAllOutfits()
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier
+            .fillMaxWidth()
             .padding(10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(clothes) { e ->
-            ClotheCard(
-                image = e.fotoPrenda,
-                name = e.nombre,
-                onClickPrenda = {},
-                modifier = Modifier.fillMaxWidth()
-            )
+        if (isElegido) {
+            //TODO() Carda para outfits
+        } else {
+            items(clothes) { e ->
+                ClotheCard(
+                    image = e.fotoPrenda,
+                    name = e.nombre,
+                    onClickPrenda = {},
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
-    }
-}
 
-
-/**
- * FilterField son unos filtros que ayudan a encontrar
- * u ordenar un grupo específico de prendas
- */
-@Composable
-fun FilterField(
-    nombre: String
-) {
-    Card(
-        shape = RoundedCornerShape(20.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(5.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-
-        ) {
-            Text(
-                text = stringResource(R.string.name_filtro, nombre)
-            )
-        }
     }
 }
 
