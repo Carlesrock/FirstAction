@@ -60,7 +60,7 @@ fun ClosetScreen(
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
-    var prendaOconjunto by rememberSaveable() {mutableStateOf(false) } //Falso == prenda
+    var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //Falso == prenda
     var prendaABuscar by rememberSaveable() { mutableStateOf("") }
 
     Column(
@@ -72,7 +72,7 @@ fun ClosetScreen(
         //Creamos un filtro que cambia entre outfits y prendas
         RadioButtonSingleSelection(
             mostrarOutfits = prendaOconjunto,
-            onSeleccionar = {prendaOconjunto = it}
+            onSeleccionar = { prendaOconjunto = it }
 
         )
         Spacer(modifier = modifier.height(5.dp))
@@ -116,13 +116,14 @@ fun ClosetScreen(
                 )
             }
         }
-        Row(
-            horizontalArrangement = Arrangement.Start,
-            modifier = modifier.padding(5.dp)
-        ) {
-            //Conjunto == True
-            //TODO() Ver como variamos los textos entre outfits o prendas
-            if(prendaOconjunto){
+
+        //Conjunto == True
+        //TODO() Ver como variamos los textos entre outfits o prendas
+        if (prendaOconjunto) {
+            Row(
+                horizontalArrangement = Arrangement.Start,
+                modifier = modifier.padding(5.dp)
+            ) {
                 //Título de las prendas o outfits
                 Text(
                     text = stringResource(R.string.prenda_o_conjunto, "Tus Outfits")
@@ -131,11 +132,25 @@ fun ClosetScreen(
                 Text(
                     text = stringResource(R.string.cant_prenda_o_conjunto, listaConjunto.size)
                 )
+            }
 
-            }else{
+            //TODO() Mostrar conjuntos
+
+
+
+
+
+
+
+
+        } else {
+            Row(
+                horizontalArrangement = Arrangement.Start,
+                modifier = modifier.padding(5.dp)
+            ) {
                 //Título de las prendas o outfits
                 Text(
-                    text = stringResource(R.string.prenda_o_conjunto, "Tus prendas")
+                    text = stringResource(R.string.prenda_o_conjunto, "Tus Prendas")
                 )
                 Spacer(modifier = modifier.weight(1f))
                 Text(
@@ -143,9 +158,12 @@ fun ClosetScreen(
                 )
             }
 
-
+            //TODO() Mostrar Prendas
 
         }
+
+
+        //Ahora mostramos la lista de prendas y conjuntos
 
 
         //TopAppBar
@@ -166,6 +184,7 @@ fun ClosetScreen(
         Spacer(modifier = Modifier.height(16.dp))
         //Botón para crear nuevas prendas
         ButtonAddClothe()
+        Spacer(modifier = Modifier.height(16.dp))
 
     }
 
@@ -175,10 +194,11 @@ fun ClosetScreen(
 @Composable
 fun RadioButtonSingleSelection(
     mostrarOutfits: Boolean,
-    onSeleccionar:(Boolean) -> Unit,
-    modifier: Modifier = Modifier) {
+    onSeleccionar: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val radioOptions = listOf("Prendas", "Outfits")
-    Row (modifier.selectableGroup()) {
+    Row(modifier.selectableGroup()) {
         radioOptions.forEach { text ->
             val isOutfit = text == "Outfits"
             Row(
@@ -206,10 +226,6 @@ fun RadioButtonSingleSelection(
         }
     }
 }
-
-
-
-
 
 
 //Para que funcione necesito hablar con categorias
@@ -301,8 +317,9 @@ fun ClosetList(modifier: Modifier = Modifier) {
 
     val clothes = PrendaRepositorio.getAllClothes()
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
-        modifier = modifier.fillMaxWidth(),
+        columns = GridCells.Fixed(2),
+        modifier = modifier.fillMaxWidth()
+            .padding(10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -310,6 +327,7 @@ fun ClosetList(modifier: Modifier = Modifier) {
             ClotheCard(
                 image = e.fotoPrenda,
                 name = e.nombre,
+                onClickPrenda = {},
                 modifier = Modifier.fillMaxWidth()
             )
         }

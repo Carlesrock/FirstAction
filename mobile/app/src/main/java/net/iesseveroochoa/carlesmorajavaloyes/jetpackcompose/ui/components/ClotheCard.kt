@@ -1,15 +1,23 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -20,23 +28,33 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 fun ClotheCard(
     image: String,
     name: String,
+    onClickPrenda:() -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(modifier = modifier.width(100.dp)) {
+    Card(modifier = modifier.width(100.dp)
+        .clickable(onClick = onClickPrenda)) {
+        Box() {
+            AsyncImage(
+                model = image,
+                contentDescription = null,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier
+                    .fillMaxSize()
 
-        AsyncImage(
-            model = image,
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-        )
-        Text(
-            text = name,
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.padding(8.dp)
-        )
+            )
+            Icon(
+                painter = painterResource(R.drawable.favorite_icon),
+                contentDescription = null,
+                modifier = Modifier.clickable(onClick = {})
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp)//TODO() REALIZAR FAVORITO
+            )
+
+
+        }
+
+
+
     }
 }
 
@@ -49,7 +67,8 @@ fun ClotheCardPreview() {
     JetPackComposeTheme() {
         ClotheCard(
             image = image,
-            name = name
+            name = name,
+            onClickPrenda = {}
         )
     }
 }
