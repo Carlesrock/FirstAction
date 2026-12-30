@@ -15,7 +15,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.Typography
 
 @Composable
@@ -82,5 +84,11 @@ fun DetallePrendaScreen(
 @Preview(showBackground = true)
 @Composable
 fun DetallePrendaScreenPreview() {
-
+    val prenda = PrendaRepositorio.getAllClothes().first()
+    JetPackComposeTheme {
+        DetallePrendaScreen(
+            prendaDetail = prenda,
+            onPrendaClick = {}
+        )
+    }
 }

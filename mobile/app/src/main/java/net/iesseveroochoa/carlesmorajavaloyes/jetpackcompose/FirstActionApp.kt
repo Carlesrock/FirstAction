@@ -160,9 +160,12 @@ fun FirstActionApp() {
                     entry<Armario> {
                         ClosetScreen(//TODO()
                             listaPrenda = PrendaRepositorio.getAllClothes(),
-                            listaConjunto = ConjuntoRepositorio.getAllOutfits()
+                            listaConjunto = ConjuntoRepositorio.getAllOutfits(),
+
                         )
                     }
+
+
                     entry<CrearPrenda> {
                         CrearPrendaScreen()//TODO()
                     }
@@ -175,6 +178,7 @@ fun FirstActionApp() {
                             //Ta raro debería de llamar a un dropdown no a otra pantala
                         )
                     }
+
 
                 }
 

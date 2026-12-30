@@ -1,5 +1,6 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -104,7 +105,7 @@ fun ClosetScreen(
             )
             //Creamos para buscar las prendas o outfits favoritos
 
-            Button(
+            Button(//TODO() CAMBIAR POR CHECKBOX ????
                 onClick = {}
             ) {
                 Icon(
@@ -132,7 +133,6 @@ fun ClosetScreen(
                 )
             }
 
-            //TODO() Mostrar conjuntos
         } else {
             Row(
                 horizontalArrangement = Arrangement.Start,
@@ -148,19 +148,17 @@ fun ClosetScreen(
                 )
             }
 
-            //TODO() Mostrar Prendas
 
         }
 
         Spacer(modifier = Modifier.height(16.dp))
         ClosetList(
-            isElegido = prendaOconjunto
+            isElegido = prendaOconjunto,
+            onPrendaClick = {
+                //TODO() NAVEGACIÓN A PRENDASCREEN
+            }
         )
-
-
     }
-
-
 }
 
 @Composable
@@ -233,16 +231,13 @@ fun FiltroPrenda(
             textAlign = TextAlign.Center
 
         )
-
-
     }
-
-
 }
 
 @Composable
 fun ClosetList(
     isElegido: Boolean,
+    onPrendaClick:() -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -265,6 +260,7 @@ fun ClosetList(
                     name = e.nombre,
                     onClickPrenda = {},
                     modifier = Modifier.fillMaxWidth()
+                        .clickable(onClick = onPrendaClick)
                 )
             }
         }
