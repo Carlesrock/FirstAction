@@ -15,22 +15,29 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -53,7 +60,7 @@ fun ClosetScreen(
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
-    var prendaOconjunto = false //Falso == prenda
+    var prendaOconjunto by rememberSaveable() {mutableStateOf(false) } //Falso == prenda
     var prendaABuscar by rememberSaveable() { mutableStateOf("") }
 
     Column(
@@ -63,26 +70,11 @@ fun ClosetScreen(
         verticalArrangement = Arrangement.Center
     ) {
         //Creamos un filtro que cambia entre outfits y prendas
-        Row(
-            horizontalArrangement = Arrangement.Start,
-            modifier = modifier.padding(5.dp)
-        ) {
-            //Botones prenda o conjunto
-            Button(onClick = {
-                prendaOconjunto = false
+        RadioButtonSingleSelection(
+            mostrarOutfits = prendaOconjunto,
+            onSeleccionar = {prendaOconjunto = it}
 
-            }) {
-                Text(text = stringResource(R.string.ropa_opcion, listaPrenda.size))
-
-            }
-            Spacer(modifier = modifier.width(5.dp))
-            Button(onClick = {
-                prendaOconjunto = true
-
-            }) {
-                Text(text = stringResource(R.string.conjunto_opcion, listaConjunto.size))
-            }
-        }
+        )
         Spacer(modifier = modifier.height(5.dp))
         Row(
             horizontalArrangement = Arrangement.Start,
@@ -130,15 +122,27 @@ fun ClosetScreen(
         ) {
             //Conjunto == True
             //TODO() Ver como variamos los textos entre outfits o prendas
+            if(prendaOconjunto){
+                //Título de las prendas o outfits
+                Text(
+                    text = stringResource(R.string.prenda_o_conjunto, "Tus Outfits")
+                )
+                Spacer(modifier = modifier.weight(1f))
+                Text(
+                    text = stringResource(R.string.cant_prenda_o_conjunto, listaConjunto.size)
+                )
 
-            /*//Título de las prendas o outfits
-            Text(
-                text = stringResource(R.string.prenda_o_conjunto, "Tus prendas")
-            )
-            Spacer(modifier = modifier.weight(1f))
-            Text(
-                text = stringResource(R.string.cant_prenda_o_conjunto, listaPrenda.size)
-            )*/
+            }else{
+                //Título de las prendas o outfits
+                Text(
+                    text = stringResource(R.string.prenda_o_conjunto, "Tus prendas")
+                )
+                Spacer(modifier = modifier.weight(1f))
+                Text(
+                    text = stringResource(R.string.cant_prenda_o_conjunto, listaPrenda.size)
+                )
+            }
+
 
 
         }
@@ -167,6 +171,45 @@ fun ClosetScreen(
 
 
 }
+
+@Composable
+fun RadioButtonSingleSelection(
+    mostrarOutfits: Boolean,
+    onSeleccionar:(Boolean) -> Unit,
+    modifier: Modifier = Modifier) {
+    val radioOptions = listOf("Prendas", "Outfits")
+    Row (modifier.selectableGroup()) {
+        radioOptions.forEach { text ->
+            val isOutfit = text == "Outfits"
+            Row(
+                Modifier
+                    //.fillMaxWidth()
+                    .height(56.dp)
+                    .selectable(
+                        selected = mostrarOutfits == isOutfit,
+                        onClick = { onSeleccionar(isOutfit) },
+                        role = Role.RadioButton
+                    )
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = mostrarOutfits == isOutfit,
+                    onClick = null // null recommended for accessibility with screen readers
+                )
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(start = 16.dp)
+                )
+            }
+        }
+    }
+}
+
+
+
+
 
 
 //Para que funcione necesito hablar con categorias

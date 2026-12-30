@@ -69,7 +69,7 @@
     <string name="conjunto_opcion">Outfits %d</string>
     <string name="filtro_nombre">%d</string>
     <string name="buscador">Buscar</string>
-    <string name="prenda_o_conjunto">%d</string>
+    <string name="prenda_o_conjunto">%1s</string>
     <string name="cant_prenda_o_conjunto">%d</string>
 
 
