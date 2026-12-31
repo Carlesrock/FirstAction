@@ -65,6 +65,22 @@ fun ClosetScreen(
     var isFavorito by rememberSaveable() {mutableStateOf(false) }
     //Creo una variable para filtrar por
     val obtenerFavoritos = PrendaRepositorio.obtenerFavoritas(usuarioId = 1)
+    
+    //Obtener nombres
+    var buscar by rememberSaveable() {mutableStateOf("") }
+
+    val prendas = PrendaRepositorio.getAllClothes()
+
+    //Para el UISTATE de closetScreen
+    fun filtrarPorNombre(
+        prendas:List<Prenda>,
+        buscar:String
+    ):List<Prenda>{
+        return prendas.filter {
+            it.nombre.contains(buscar.trim(), ignoreCase = true)
+        }
+    }
+
 
     Column(
         modifier = modifier
@@ -103,10 +119,8 @@ fun ClosetScreen(
         ) {
 
             TextField(
-                value = prendaABuscar,
-                onValueChange = {
-                    prendaABuscar = it
-                },  //TODO() Cambiar método a filtrar por nombre
+                value = buscar,
+                onValueChange = {  buscar = it},  //TODO() Cambiar método a filtrar por nombre
                 label = {
                     Text(stringResource(R.string.buscador))
                 },
@@ -127,9 +141,6 @@ fun ClosetScreen(
 
                 )
             }
-
-
-
         }
 
         //Conjunto == True
@@ -166,10 +177,10 @@ fun ClosetScreen(
 
 
         }
-
         Spacer(modifier = Modifier.height(16.dp))
         ClosetList(
             isElegido = prendaOconjunto,
+            textBuscar = buscar,
             onClickFavoriteFilter = isFavorito ,
             onPrendaClick = {
                 //TODO() NAVEGACIÓN A PRENDASCREEN
@@ -254,8 +265,8 @@ fun FiltroPrenda(
 
 @Composable
 fun ClosetList(
-
     isElegido: Boolean,
+    textBuscar:String,
     onClickFavoriteFilter:Boolean,
     onPrendaClick:() -> Unit,
     usuario: Usuario,
@@ -271,6 +282,9 @@ fun ClosetList(
     }
 
     val prendasAmostrar = if(onClickFavoriteFilter) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
+    val prendasFiltradas = prendasAmostrar.filter {
+        it.nombre.contains(textBuscar.trim(), ignoreCase = true)
+    }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier
@@ -282,7 +296,10 @@ fun ClosetList(
         if (isElegido) {
             //TODO() Carda para outfits
         } else {
-            items(prendasAmostrar) { e ->
+            items(prendasFiltradas) { e ->
+              /*  if(prendasAmostrar.isEmpty()){
+                    Text("No hay prendas ")
+                }*/
                 ClotheCard(
                     image = e.fotoPrenda,
                     isFavourite = e.id in favoritosIds,
