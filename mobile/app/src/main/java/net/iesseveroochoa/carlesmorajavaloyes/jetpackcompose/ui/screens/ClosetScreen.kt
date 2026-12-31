@@ -1,6 +1,5 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,7 +25,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -238,11 +239,17 @@ fun FiltroPrenda(
 fun ClosetList(
     isElegido: Boolean,
     onPrendaClick:() -> Unit,
+    usuarioId: Int = 1,
     modifier: Modifier = Modifier
 ) {
 
     val clothes = PrendaRepositorio.getAllClothes()
     val outfits = ConjuntoRepositorio.getAllOutfits()
+    val favoritosIds = remember(usuarioId) {
+        mutableStateListOf<Int>().apply {
+            addAll(PrendaRepositorio.obtenerFavoritas(usuarioId).map { it.id })
+        }
+    }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier
@@ -257,12 +264,13 @@ fun ClosetList(
             items(clothes) { e ->
                 ClotheCard(
                     image = e.fotoPrenda,
-                    name = e.nombre,
-
-                    onClickFavourite = {},
-                    onClickPrenda = {},
+                    isFavourite = e.id in favoritosIds,
+                    onClickFavourite = {
+                        val ahoraEsFavorita = PrendaRepositorio.alternarFavorito(usuarioId, e.id)
+                        if (ahoraEsFavorita) favoritosIds.add(e.id) else favoritosIds.remove(e.id)
+                    },
+                    onClickPrenda = onPrendaClick,
                     modifier = Modifier.fillMaxWidth()
-                        .clickable(onClick = onPrendaClick)
                 )
             }
         }
