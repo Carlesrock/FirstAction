@@ -1,6 +1,7 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
 import android.util.Log
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -63,11 +64,14 @@ fun ClosetScreen(
     var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //prenda == false
     var prendaABuscar by rememberSaveable() { mutableStateOf("") }
     var isFavorito by rememberSaveable() {mutableStateOf(false) }
+    var categoriaSeleccionada by rememberSaveable { mutableStateOf<String?>(null) }
     //Creo una variable para filtrar por
     val obtenerFavoritos = PrendaRepositorio.obtenerFavoritas(usuarioId = 1)
     
     //Obtener nombres
     var buscar by rememberSaveable() {mutableStateOf("") }
+
+    val categorias = listaPrenda.map { it.categoria.nombre }.distinct()
 
     val prendas = PrendaRepositorio.getAllClothes()
 
@@ -105,8 +109,19 @@ fun ClosetScreen(
                     )
             ) {
                 FiltroPrenda(
-                    listaPrenda = PrendaRepositorio.getAllClothes()
+                    nombreCategoria = null,
+                    listaPrenda = listaPrenda,
+                    seleccionado = categoriaSeleccionada == null,
+                    onClick = { categoriaSeleccionada = null }
                 )
+                categorias.forEach { categoria ->
+                    FiltroPrenda(
+                        nombreCategoria = categoria,
+                        listaPrenda = listaPrenda,
+                        seleccionado = categoriaSeleccionada == categoria,
+                        onClick = { categoriaSeleccionada = categoria }
+                    )
+                }
             }
             Spacer(modifier = modifier.height(5.dp))
 
@@ -181,6 +196,7 @@ fun ClosetScreen(
         ClosetList(
             isElegido = prendaOconjunto,
             textBuscar = buscar,
+            categoriaSeleccionada = categoriaSeleccionada,
             onClickFavoriteFilter = isFavorito ,
             onPrendaClick = {
                 //TODO() NAVEGACIÓN A PRENDASCREEN
@@ -237,28 +253,38 @@ fun RadioButtonSingleSelection(
 //Creamos los filtros de las prendas
 @Composable
 fun FiltroPrenda(
+    nombreCategoria: String?,
     listaPrenda: List<Prenda>,
+    seleccionado: Boolean,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val prendaRepresentativa = listaPrenda.firstOrNull {
+        nombreCategoria == null || it.categoria.nombre == nombreCategoria
+    }
+    val nombreMostrar = nombreCategoria ?: "Todo"
+
     Column(
         verticalArrangement = Arrangement.Center,
-        modifier = modifier.padding(5.dp)
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .padding(5.dp)
     ) {
         AsyncImage(
-            model = listaPrenda.last().fotoPrenda,
-            contentDescription = listaPrenda.last().nombre,
+            model = prendaRepresentativa?.fotoPrenda ?: R.drawable.noimage_icon,
+            contentDescription = nombreMostrar,
             modifier = modifier
                 .size(50.dp)
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(100.dp)),//TODO() Hacer redondo el filtro
-            //TODO() Animaciones o cambiar estilo
+                .clip(RoundedCornerShape(100.dp))
         )
         Text(
-            //  text = stringResource(R.string.filtro_nombre,listaPrenda.last().categoria)
-            text = "Todo",//TODO() Cambiar a StringResource
+            text = nombreMostrar,
             style = Typography.labelLarge,
+            color = if (seleccionado) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
-
         )
     }
 }
@@ -267,6 +293,7 @@ fun FiltroPrenda(
 fun ClosetList(
     isElegido: Boolean,
     textBuscar:String,
+    categoriaSeleccionada: String?,
     onClickFavoriteFilter:Boolean,
     onPrendaClick:() -> Unit,
     usuario: Usuario,
@@ -283,8 +310,12 @@ fun ClosetList(
 
     val prendasAmostrar = if(onClickFavoriteFilter) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
     val prendasFiltradas = prendasAmostrar.filter {
-        it.nombre.contains(textBuscar.trim(), ignoreCase = true)
+        (categoriaSeleccionada == null || it.categoria.nombre == categoriaSeleccionada) &&
+            it.nombre.contains(textBuscar.trim(), ignoreCase = true)
     }
+
+
+
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier
