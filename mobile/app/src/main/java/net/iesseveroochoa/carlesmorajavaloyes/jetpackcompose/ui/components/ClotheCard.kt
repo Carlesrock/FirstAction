@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 fun ClotheCard(
     image: String,
     name: String,
+    onClickFavourite:() -> Unit,
     onClickPrenda:() -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -42,13 +44,18 @@ fun ClotheCard(
                     .fillMaxSize()
 
             )
-            Icon(
-                painter = painterResource(R.drawable.favorite_icon),
-                contentDescription = null,
-                modifier = Modifier.clickable(onClick = {})
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)//TODO() REALIZAR FAVORITO
-            )
+            IconButton(
+                onClick = onClickFavourite
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.favorite_icon),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)//TODO() REALIZAR FAVORITO
+                )
+            }
+
 
 
         }
@@ -68,6 +75,8 @@ fun ClotheCardPreview() {
         ClotheCard(
             image = image,
             name = name,
+            isFavourite = true,
+            onClickFavourite = {},
             onClickPrenda = {}
         )
     }

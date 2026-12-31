@@ -258,6 +258,8 @@ fun ClosetList(
                 ClotheCard(
                     image = e.fotoPrenda,
                     name = e.nombre,
+
+                    onClickFavourite = {},
                     onClickPrenda = {},
                     modifier = Modifier.fillMaxWidth()
                         .clickable(onClick = onPrendaClick)
