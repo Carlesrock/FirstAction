@@ -1,5 +1,6 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,8 +18,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -33,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -43,8 +45,10 @@ import coil3.compose.AsyncImage
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.ConjuntoRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaRepositorio
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UsuarioRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ClotheCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.Typography
@@ -58,6 +62,9 @@ fun ClosetScreen(
     val scrollState = rememberScrollState()
     var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //prenda == false
     var prendaABuscar by rememberSaveable() { mutableStateOf("") }
+    var isFavorito by rememberSaveable() {mutableStateOf(false) }
+    //Creo una variable para filtrar por
+    val obtenerFavoritos = PrendaRepositorio.obtenerFavoritas(usuarioId = 1)
 
     Column(
         modifier = modifier
@@ -94,6 +101,7 @@ fun ClosetScreen(
             horizontalArrangement = Arrangement.Start,
             modifier = modifier.padding(5.dp)
         ) {
+
             TextField(
                 value = prendaABuscar,
                 onValueChange = {
@@ -106,15 +114,22 @@ fun ClosetScreen(
             )
             //Creamos para buscar las prendas o outfits favoritos
 
-            Button(//TODO() CAMBIAR POR CHECKBOX ????
-                onClick = {}
+            IconToggleButton(
+                checked = isFavorito,
+                onCheckedChange = {isFavorito = it}
             ) {
+                Log.d("CARLES","$isFavorito")
                 Icon(
                     painter = painterResource(R.drawable.favorite_icon),
-                    contentDescription = "Favoritos"
+                    contentDescription = "Favoritos",
+                    tint = if (isFavorito) Color.Red else Color.Black
+
 
                 )
             }
+
+
+
         }
 
         //Conjunto == True
@@ -155,9 +170,11 @@ fun ClosetScreen(
         Spacer(modifier = Modifier.height(16.dp))
         ClosetList(
             isElegido = prendaOconjunto,
+            onClickFavoriteFilter = isFavorito ,
             onPrendaClick = {
                 //TODO() NAVEGACIÓN A PRENDASCREEN
-            }
+            },
+            usuario = UsuarioRepositorio.getAllUsers().first()
         )
     }
 }
@@ -237,19 +254,23 @@ fun FiltroPrenda(
 
 @Composable
 fun ClosetList(
+
     isElegido: Boolean,
+    onClickFavoriteFilter:Boolean,
     onPrendaClick:() -> Unit,
-    usuarioId: Int = 1,
+    usuario: Usuario,
     modifier: Modifier = Modifier
 ) {
 
     val clothes = PrendaRepositorio.getAllClothes()
     val outfits = ConjuntoRepositorio.getAllOutfits()
-    val favoritosIds = remember(usuarioId) {
+    val favoritosIds = remember(usuario) {
         mutableStateListOf<Int>().apply {
-            addAll(PrendaRepositorio.obtenerFavoritas(usuarioId).map { it.id })
+            addAll(PrendaRepositorio.obtenerFavoritas(usuario.id).map { it.id })
         }
     }
+
+    val prendasAmostrar = if(onClickFavoriteFilter) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier
@@ -261,12 +282,13 @@ fun ClosetList(
         if (isElegido) {
             //TODO() Carda para outfits
         } else {
-            items(clothes) { e ->
+            items(prendasAmostrar) { e ->
                 ClotheCard(
                     image = e.fotoPrenda,
                     isFavourite = e.id in favoritosIds,
                     onClickFavourite = {
-                        val ahoraEsFavorita = PrendaRepositorio.alternarFavorito(usuarioId, e.id)
+                        Log.d("CARLES","${e.id}")
+                        val ahoraEsFavorita = PrendaRepositorio.alternarFavorito(usuario.id, e.id)
                         if (ahoraEsFavorita) favoritosIds.add(e.id) else favoritosIds.remove(e.id)
                     },
                     onClickPrenda = onPrendaClick,
