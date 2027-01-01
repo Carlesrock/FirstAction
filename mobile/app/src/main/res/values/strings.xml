@@ -91,5 +91,9 @@
 
 
 
+    <!--PerfilDesplegable.kt -->
+    <string name="titulo_perfil">%s</string>
+
+
 
 </resources>

@@ -1,10 +1,14 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.HorizontalDivider
@@ -18,14 +22,19 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.R
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UsuarioRepositorio
 
 /** Iconos vectoriales locales para el drawer. No requieren material-icons-extended. */
 private object AppIcons {
@@ -44,7 +53,17 @@ private object AppIcons {
         "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26A2 2 0 1 0 10 9H8a4 4 0 1 1 7.07 2.25z"
     )
 
-    private fun createIcon(name: String, pathData: String): ImageVector =
+    val Logout: ImageVector = createIcon(
+        "Logout",
+        "M4 3h8v2H5v14h7v2H4c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1zm10 4 7 5-7 5v-3H9v-4h5V7z",
+        color = Color(0xFFD32F2F)
+    )
+
+    private fun createIcon(
+        name: String,
+        pathData: String,
+        color: Color = Color.Black
+    ): ImageVector =
         ImageVector.Builder(
             name = name,
             defaultWidth = 24.dp,
@@ -54,14 +73,14 @@ private object AppIcons {
         ).apply {
             addPath(
                 pathData = PathParser().parsePathString(pathData).toNodes(),
-                fill = SolidColor(Color.Black)
+                fill = SolidColor(color)
             )
         }.build()
 }
 
 @Composable
 fun PerfilDesplegable(
-    content: @Composable (abrirDrawer: () -> Unit) -> Unit
+    content: @Composable (abrirDrawer: () -> Unit) -> Unit,
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -77,12 +96,27 @@ fun PerfilDesplegable(
                         .padding(horizontal = 16.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = "Perfil",
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.titleLarge
-                    )
+                    Row(
+                        horizontalArrangement = Arrangement.Start
+                    ) {
+                        Spacer(Modifier.height(12.dp))
+                        //Foto de la prenda
+                        AsyncImage(
+                            model = UsuarioRepositorio.getAllUsers().first().fotoPerfil,
+                            contentDescription =UsuarioRepositorio.getAllUsers().first().nombre,
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(25.dp))
+
+                        )
+                        Text(
+                            text = stringResource(R.string.titulo_perfil, UsuarioRepositorio.getAllUsers().first().nombre),
+                            modifier = Modifier.padding(16.dp),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+
+                    }
+
                     HorizontalDivider()
                     Text(
                         "Section 1",
@@ -131,6 +165,24 @@ fun PerfilDesplegable(
                         onClick = { /* Handle click */ },
                     )
                     Spacer(Modifier.height(12.dp))
+
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    //Creamos el cerrarSesión
+                    NavigationDrawerItem(
+                        label = {Text("Cerrar sesión")},
+                        selected = false,
+                        icon = {
+                            Icon(
+                                painter = rememberVectorPainter(AppIcons.Logout),
+                                contentDescription = null,
+                                tint = Color.Unspecified
+                            )
+                        },
+                        onClick = {}//TODO() CREAR Método para Cerrar Sesión
+                    )
+
+
+
                 }
             }
         },
