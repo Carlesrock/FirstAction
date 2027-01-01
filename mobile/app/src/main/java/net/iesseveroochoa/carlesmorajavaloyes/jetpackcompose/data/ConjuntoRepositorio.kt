@@ -1,6 +1,7 @@
 package net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data
 
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Favorito
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estacion
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Estilo
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.enums.Etiqueta
@@ -10,6 +11,8 @@ import java.time.LocalDateTime
 
 object ConjuntoRepositorio {
     private val prendasPorId = PrendaRepositorio.getAllClothes().associateBy(Prenda::id)
+
+    private val favoritos = mutableSetOf<Favorito>()
 
     private fun getClothes(vararg ids: Int): List<Prenda> = ids.map { id ->
         requireNotNull(prendasPorId[id]) { "No existe una prenda con id $id" }
@@ -57,4 +60,24 @@ object ConjuntoRepositorio {
     fun getAllOutfits(): List<Conjunto> = outfits
 
     fun getOutfitById(id: Int): Conjunto? = outfits.firstOrNull { it.id == id }
+
+    fun esFavorita(usuarioId: Int,conjuntoId: Int): Boolean = Favorito(usuarioId,conjuntoId) in favoritos
+
+    fun alternarFavorito(usuarioId: Int,conjuntoId: Int): Boolean{
+        val favorito = Favorito(usuarioId = usuarioId, conjutntoId = conjuntoId)
+        return if (favoritos.remove(favorito)){
+            false
+        }else{
+            favoritos.add(favorito)
+            true
+        }
+    }
+
+    fun obtenerFavoritos(usuarioId: Int):List<Conjunto>{
+        val idsFavoritos = favoritos.filter {
+            it.usuarioId == usuarioId
+        }.map { it.prendaId }.toSet()
+        return outfits.filter { it.id in idsFavoritos }
+    }
+
 }

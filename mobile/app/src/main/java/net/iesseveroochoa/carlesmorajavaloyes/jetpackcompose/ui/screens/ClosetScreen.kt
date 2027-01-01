@@ -51,6 +51,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Conjunto
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Prenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.ClotheCard
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.OutfitCard
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackComposeTheme
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.Typography
 
@@ -299,10 +300,10 @@ fun ClosetList(
     usuario: Usuario,
     modifier: Modifier = Modifier
 ) {
+    //prendas
 
     val clothes = PrendaRepositorio.getAllClothes()
-    val outfits = ConjuntoRepositorio.getAllOutfits()
-    val favoritosIds = remember(usuario) {
+    val favoritosIdsPrendas = rememberSaveable (usuario) {
         mutableStateListOf<Int>().apply {
             addAll(PrendaRepositorio.obtenerFavoritas(usuario.id).map { it.id })
         }
@@ -311,8 +312,25 @@ fun ClosetList(
     val prendasAmostrar = if(onClickFavoriteFilter) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
     val prendasFiltradas = prendasAmostrar.filter {
         (categoriaSeleccionada == null || it.categoria.nombre == categoriaSeleccionada) &&
-            it.nombre.contains(textBuscar.trim(), ignoreCase = true)
+                it.nombre.contains(textBuscar.trim(), ignoreCase = true)
     }
+
+    //Conjuntos
+    val outfits = ConjuntoRepositorio.getAllOutfits()//TODO() ESTO HAY QUE PONERLO MEJOR EN CLOSETSCREEN
+    val favoritosIdsConjuntos = rememberSaveable(usuario) {
+        mutableStateListOf<Int>().apply {
+            addAll(ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id).map { it.id })
+        }
+    }
+
+    val conjuntosAmostrar = if(onClickFavoriteFilter) ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id) else outfits
+    val conjuntosFiltrados = conjuntosAmostrar.filter {
+        it.nombre.contains(textBuscar.trim(),ignoreCase = true)
+    }
+
+
+
+
 
 
 
@@ -326,18 +344,35 @@ fun ClosetList(
     ) {
         if (isElegido) {
             //TODO() Carda para outfits
+            items(conjuntosFiltrados){ e->
+                OutfitCard(
+                    fotoOutfit = e.fotoConjunto,
+                    isFavorito = e.id in favoritosIdsConjuntos,
+                    onConjuntoClick = {
+
+
+                    },
+                    onClickFavorite = {
+                        Log.d("CARLES","conjunto ${e.id}")
+                        val cambiarAFavorita = ConjuntoRepositorio.alternarFavorito(usuarioId = usuario.id, conjuntoId = e.id)
+                        if(cambiarAFavorita) favoritosIdsConjuntos.add(e.id)else favoritosIdsConjuntos.remove(e.id)
+                    }
+
+
+                )
+            }
         } else {
-            items(prendasFiltradas) { e ->
+            items(prendasFiltradas) { e ->//TODO() CREAR ADVERTENCIA DE QUE NO HAY PRENDAS
               /*  if(prendasAmostrar.isEmpty()){
                     Text("No hay prendas ")
                 }*/
                 ClotheCard(
                     image = e.fotoPrenda,
-                    isFavourite = e.id in favoritosIds,
+                    isFavourite = e.id in favoritosIdsPrendas,
                     onClickFavourite = {
                         Log.d("CARLES","${e.id}")
                         val ahoraEsFavorita = PrendaRepositorio.alternarFavorito(usuario.id, e.id)
-                        if (ahoraEsFavorita) favoritosIds.add(e.id) else favoritosIds.remove(e.id)
+                        if (ahoraEsFavorita) favoritosIdsPrendas.add(e.id) else favoritosIdsPrendas.remove(e.id)
                     },
                     onClickPrenda = onPrendaClick,
                     modifier = Modifier.fillMaxWidth()
