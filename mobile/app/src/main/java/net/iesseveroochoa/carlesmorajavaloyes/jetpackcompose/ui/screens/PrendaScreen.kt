@@ -32,10 +32,14 @@ fun DetallePrendaScreen(
     ) {
 
         //Favoritos o eliminar
+        //Foto de la prenda
+        AsyncImage(
+            model = prendaDetail.fotoPrenda,
+            contentDescription = prendaDetail.nombre,
+            modifier = Modifier.size(100.dp)
+        )
 
-
-
-        //Título de la prenda
+        //Título de la prenda(va a estar arriba a la izquierda con un box)
         Text(
             text = stringResource(R.string.detallePrenda_tittle, prendaDetail.nombre),
             style = Typography.titleLargeEmphasized,
@@ -53,13 +57,6 @@ fun DetallePrendaScreen(
             style = Typography.bodySmall,
             fontSize = 21.sp,
             fontWeight = FontWeight.SemiBold
-        )
-
-        //Foto de la prenda
-        AsyncImage(
-            model = prendaDetail.fotoPrenda,
-            contentDescription = prendaDetail.nombre,
-            modifier = Modifier.size(100.dp)
         )
 
         //Detalles
