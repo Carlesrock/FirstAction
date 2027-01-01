@@ -42,6 +42,7 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.PrendaReposito
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.data.UsuarioRepositorio
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.model.Usuario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.BackButton
+import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.components.PerfilDesplegable
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.Armario
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.CrearPrenda
 import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.navigation.MainOutfit
@@ -63,127 +64,135 @@ fun FirstActionApp() {
     val backStack = rememberNavBackStack(MainOutfit)
     val usuarioFirst = UsuarioRepositorio.getAllUsers().first()
     JetPackComposeTheme {
-        //Topbar
-        Scaffold(
-            containerColor = Color.Transparent,
-            modifier = Modifier.fillMaxSize(),
-            topBar = {
-                TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.LightGray
-                    ),
-                    title = {
-                        if (backStack.last() != MainOutfit) {
-                            Text(
-                                stringResource(TitleFor(backStack.last())),
-                                textAlign = TextAlign.Left,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 30.sp
-                            )
-                        } else {
-                            PerfilIcon(
-                                usuario = usuarioFirst,
-                                onProfileClick = {}//TODO() Nav Lateral perfil
-                            )
-                            BienvenidaTexto(
-                                usuario = usuarioFirst,
 
+        PerfilDesplegable { menuDrawer ->
+
+
+            //Topbar
+            Scaffold(
+                containerColor = Color.Transparent,
+                modifier = Modifier.fillMaxSize(),
+                topBar = {
+                    TopAppBar(
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.LightGray
+                        ),
+                        title = {
+                            if (backStack.last() != MainOutfit) {
+                                Text(
+                                    stringResource(TitleFor(backStack.last())),
+                                    textAlign = TextAlign.Left,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 30.sp
                                 )
-                            NotificacionIcon(
-                                onNotificationClick = {
-                                    navigateToTopLevel(backStack, Notificacion)
+                            } else {
+                                PerfilIcon(
+                                    usuario = usuarioFirst,
+                                    onProfileClick = menuDrawer
+                                    //TODO() Nav Lateral perfil
+                                )
+                                BienvenidaTexto(
+                                    usuario = usuarioFirst,
+
+                                    )
+                                NotificacionIcon(
+                                    onNotificationClick = {
+                                        navigateToTopLevel(backStack, Notificacion)
+                                    }
+                                )
+                            }
+                        },
+                        navigationIcon = {
+                            if (backStack.size > 1) {
+                                BackButton(onClick = { backStack.removeLastOrNull() })
+                            }
+                        },
+                        actions = {
+                            if (backStack.last() == Armario) {
+                                PerfilIcon(
+                                    usuario = usuarioFirst,
+                                    onProfileClick = menuDrawer
+                                )
+                            }
+                        }
+
+                    )
+                },
+                bottomBar = {
+                    val current =
+                        backStack.last { key -> TOP_LEVEL_DESTINATIONS.any { it.key == key } }
+
+                    NavigationBar {
+                        TOP_LEVEL_DESTINATIONS.forEach { destination ->
+                            NavigationBarItem(
+                                selected = destination.key == current,
+                                onClick = { navigateToTopLevel(backStack, destination.key) },
+                                icon = {
+                                    Icon(
+                                        painterResource(destination.icon),
+                                        contentDescription = null
+                                    )
+                                },
+                                label = { Text(stringResource(destination.label)) }
+                            )
+                        }
+                    }
+                }
+
+            ) { innerpadding ->
+
+                NavDisplay(
+                    backStack = backStack,
+                    onBack = { backStack.removeLastOrNull() },
+                    modifier = Modifier.padding(innerpadding),
+                    entryProvider = entryProvider {
+                        entry<MainOutfit> {
+                            MainScreen(//TODO()
+                                listaPrendas = PrendaRepositorio.getAllClothes(),
+                                onPrendaClick = { e -> backStack.add(PrendaDetalle(e)) }
+
+                            )
+                        }
+                        entry<PrendaDetalle> {
+                            DetallePrendaScreen(//TODO()
+                                prendaDetail = PrendaRepositorio.getAllClothes().first(),
+                                onPrendaClick = {
+                                    navigateToTopLevel(
+                                        backStack,
+                                        PrendaDetalle(prendaId = it.prendaId)
+                                    )
                                 }
                             )
                         }
-                    },
-                    navigationIcon = {
-                        if (backStack.size > 1) {
-                            BackButton(onClick = { backStack.removeLastOrNull() })
+                        entry<Armario> {
+                            ClosetScreen(
+                            //TODO()
+                                usuario = UsuarioRepositorio.getAllUsers().first(),
+                                listaPrenda = PrendaRepositorio.getAllClothes(),
+                                listaConjunto = ConjuntoRepositorio.getAllOutfits(),
+
+                                )
                         }
-                    },
-                    actions = {
-                        if (backStack.last() == Armario) {
-                            PerfilIcon(
-                                usuario = usuarioFirst,
-                                onProfileClick = {}//TODO() Nav Lateral perfil
+
+
+                        entry<CrearPrenda> {
+                            CrearPrendaScreen()//TODO()
+                        }
+                        entry<Notificacion> {
+                            NotificationScreen()//TODO()
+                        }
+                        entry<Ubicacion> {
+                            UbicacionScreen(
+                                //TODO() HABRÁ un POP UP o irá relacionado con el WeatherCard()
+                                //Ta raro debería de llamar a un dropdown no a otra pantala
                             )
                         }
+
+
                     }
 
                 )
-            },
-            bottomBar = {
-                val current = backStack.last { key -> TOP_LEVEL_DESTINATIONS.any { it.key == key } }
-
-                NavigationBar {
-                    TOP_LEVEL_DESTINATIONS.forEach { destination ->
-                        NavigationBarItem(
-                            selected = destination.key == current,
-                            onClick = { navigateToTopLevel(backStack, destination.key) },
-                            icon = {
-                                Icon(
-                                    painterResource(destination.icon),
-                                    contentDescription = null
-                                )
-                            },
-                            label = { Text(stringResource(destination.label)) }
-                        )
-                    }
-                }
             }
-
-        ) { innerpadding ->
-
-            NavDisplay(
-                backStack = backStack,
-                onBack = { backStack.removeLastOrNull() },
-                modifier = Modifier.padding(innerpadding),
-                entryProvider = entryProvider {
-                    entry<MainOutfit> {
-                        MainScreen(//TODO()
-                            listaPrendas = PrendaRepositorio.getAllClothes(),
-                            onPrendaClick = { e -> backStack.add(PrendaDetalle(e)) }
-
-                        )
-                    }
-                    entry<PrendaDetalle> {
-                        DetallePrendaScreen(//TODO()
-                            prendaDetail = PrendaRepositorio.getAllClothes().first(),
-                            onPrendaClick = {
-                                navigateToTopLevel(
-                                    backStack,
-                                    PrendaDetalle(prendaId = it.prendaId)
-                                )
-                            }
-                        )
-                    }
-                    entry<Armario> {
-                        ClosetScreen(//TODO()
-                            usuario = UsuarioRepositorio.getAllUsers().first(),
-                            listaPrenda = PrendaRepositorio.getAllClothes(),
-                            listaConjunto = ConjuntoRepositorio.getAllOutfits(),
-
-                        )
-                    }
-
-
-                    entry<CrearPrenda> {
-                        CrearPrendaScreen()//TODO()
-                    }
-                    entry<Notificacion> {
-                        NotificationScreen()//TODO()
-                    }
-                    entry<Ubicacion> {
-                        UbicacionScreen(
-                            //TODO() HABRÁ un POP UP o irá relacionado con el WeatherCard()
-                            //Ta raro debería de llamar a un dropdown no a otra pantala
-                        )
-                    }
-
-
-                }
-
-            )
         }
     }
 }

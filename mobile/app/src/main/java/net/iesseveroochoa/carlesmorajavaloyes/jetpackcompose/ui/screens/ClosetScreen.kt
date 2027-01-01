@@ -64,28 +64,22 @@ fun ClosetScreen(
 ) {
     val scrollState = rememberScrollState()
     var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //prenda == false
-    var isFavorito by rememberSaveable() {mutableStateOf(false) }
+    var isFavorito by rememberSaveable() { mutableStateOf(false) }
     var categoriaSeleccionada by rememberSaveable { mutableStateOf<String?>(null) }
     val clothes = PrendaRepositorio.getAllClothes()
     val outfits = ConjuntoRepositorio.getAllOutfits()
 
-    //Obtener nombres
-    var buscar by rememberSaveable() {mutableStateOf("") }
+    var buscar by rememberSaveable() { mutableStateOf("") }
 
     val categorias = listaPrenda.map { it.categoria.nombre }.distinct()
-
-
-    //prendas
-
-
-
-    val favoritosIdsPrendas = rememberSaveable (usuario) {
+    val favoritosIdsPrendas = rememberSaveable(usuario) {
         mutableStateListOf<Int>().apply {
             addAll(PrendaRepositorio.obtenerFavoritas(usuario.id).map { it.id })
         }
     }
 
-    val prendasAmostrar = if(isFavorito) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
+    val prendasAmostrar =
+        if (isFavorito) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id) else clothes
     val prendasFiltradas = prendasAmostrar.filter {
         (categoriaSeleccionada == null || it.categoria.nombre == categoriaSeleccionada) &&
                 it.nombre.contains(buscar.trim(), ignoreCase = true)
@@ -98,32 +92,11 @@ fun ClosetScreen(
         }
     }
 
-    val conjuntosAmostrar = if(isFavorito) ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id) else outfits
+    val conjuntosAmostrar =
+        if (isFavorito) ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id) else outfits
     val conjuntosFiltrados = conjuntosAmostrar.filter {
-        it.nombre.contains(buscar.trim(),ignoreCase = true)
+        it.nombre.contains(buscar.trim(), ignoreCase = true)
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -173,7 +146,7 @@ fun ClosetScreen(
 
             TextField(
                 value = buscar,
-                onValueChange = {  buscar = it},  //TODO() Cambiar método a filtrar por nombre
+                onValueChange = { buscar = it },  //TODO() Cambiar método a filtrar por nombre
                 label = {
                     Text(stringResource(R.string.buscador))
                 },
@@ -183,9 +156,9 @@ fun ClosetScreen(
 
             IconToggleButton(
                 checked = isFavorito,
-                onCheckedChange = {isFavorito = it}
+                onCheckedChange = { isFavorito = it }
             ) {
-                Log.d("CARLES","$isFavorito")
+                Log.d("CARLES", "$isFavorito")
                 Icon(
                     painter = painterResource(R.drawable.favorite_icon),
                     contentDescription = "Favoritos",
@@ -336,11 +309,11 @@ fun ClosetList(
     conjuntoIdsFavorito: MutableList<Int>,
     onMostrarConjuntoFiltrado: List<Conjunto>,
     onMostrarPrendasFiltradas: List<Prenda>,
-    onPrendaClick:() -> Unit,
+    onPrendaClick: () -> Unit,
     usuario: Usuario,
     modifier: Modifier = Modifier
 ) {
-       LazyVerticalGrid(
+    LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier
             .fillMaxWidth()
@@ -350,17 +323,22 @@ fun ClosetList(
     ) {
         if (isElegido) {
             //TODO() Carda para outfits
-            items(onMostrarConjuntoFiltrado){ e->
+            items(onMostrarConjuntoFiltrado) { e ->
                 OutfitCard(
                     fotoOutfit = e.fotoConjunto,
                     isFavorito = e.id in conjuntoIdsFavorito,
                     onConjuntoClick = {
-                            //TODO() Hay que hacer outfitScreen.kt
+                        //TODO() Hay que hacer outfitScreen.kt
 
                     },
                     onClickFavorite = {
-                        val cambiarAFavorita = ConjuntoRepositorio.alternarFavorito(usuarioId = usuario.id, conjuntoId = e.id)
-                        if(cambiarAFavorita) conjuntoIdsFavorito.add(e.id)else conjuntoIdsFavorito.remove(e.id)
+                        val cambiarAFavorita = ConjuntoRepositorio.alternarFavorito(
+                            usuarioId = usuario.id,
+                            conjuntoId = e.id
+                        )
+                        if (cambiarAFavorita) conjuntoIdsFavorito.add(e.id) else conjuntoIdsFavorito.remove(
+                            e.id
+                        )
                     }
                 )
             }
@@ -372,7 +350,9 @@ fun ClosetList(
                     isFavourite = e.id in prendaIdsFavorito,
                     onClickFavourite = {
                         val ahoraEsFavorita = PrendaRepositorio.alternarFavorito(usuario.id, e.id)
-                        if (ahoraEsFavorita) prendaIdsFavorito.add(e.id) else prendaIdsFavorito.remove(e.id)
+                        if (ahoraEsFavorita) prendaIdsFavorito.add(e.id) else prendaIdsFavorito.remove(
+                            e.id
+                        )
                     },
                     onClickPrenda = onPrendaClick,//TODO() HAY QUE HACER prendaScreen.kt
                     modifier = Modifier.fillMaxWidth()
