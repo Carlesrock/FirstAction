@@ -316,7 +316,7 @@ fun ClosetList(
     }
 
     //Conjuntos
-    val outfits = ConjuntoRepositorio.getAllOutfits()//TODO() ESTO HAY QUE PONERLO MEJOR EN CLOSETSCREEN
+    val outfits = ConjuntoRepositorio.getAllOutfits()
     val favoritosIdsConjuntos = rememberSaveable(usuario) {
         mutableStateListOf<Int>().apply {
             addAll(ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id).map { it.id })
@@ -327,12 +327,6 @@ fun ClosetList(
     val conjuntosFiltrados = conjuntosAmostrar.filter {
         it.nombre.contains(textBuscar.trim(),ignoreCase = true)
     }
-
-
-
-
-
-
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -349,16 +343,17 @@ fun ClosetList(
                     fotoOutfit = e.fotoConjunto,
                     isFavorito = e.id in favoritosIdsConjuntos,
                     onConjuntoClick = {
-
+                            //TODO() Hay que hacer outfitScreen.kt
 
                     },
                     onClickFavorite = {
                         Log.d("CARLES","conjunto ${e.id}")
                         val cambiarAFavorita = ConjuntoRepositorio.alternarFavorito(usuarioId = usuario.id, conjuntoId = e.id)
+                        Log.d("Carles","${e.id} añadido " )
+
                         if(cambiarAFavorita) favoritosIdsConjuntos.add(e.id)else favoritosIdsConjuntos.remove(e.id)
+                        Log.d("Carles","$favoritosIdsConjuntos")
                     }
-
-
                 )
             }
         } else {

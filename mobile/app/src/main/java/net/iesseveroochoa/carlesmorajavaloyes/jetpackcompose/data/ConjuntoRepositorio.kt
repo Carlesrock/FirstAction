@@ -76,7 +76,7 @@ object ConjuntoRepositorio {
     fun obtenerFavoritos(usuarioId: Int):List<Conjunto>{
         val idsFavoritos = favoritos.filter {
             it.usuarioId == usuarioId
-        }.map { it.prendaId }.toSet()
+        }.map { it.conjutntoId }.toSet()
         return outfits.filter { it.id in idsFavoritos }
     }
 

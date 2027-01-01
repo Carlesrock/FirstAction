@@ -24,12 +24,15 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.JetPackCom
 fun ClotheCard(
     image: String,
     isFavourite: Boolean,
-    onClickFavourite:() -> Unit,
-    onClickPrenda:() -> Unit,
+    onClickFavourite: () -> Unit,
+    onClickPrenda: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(modifier = modifier.width(100.dp)
-        .clickable(onClick = onClickPrenda)) {
+    Card(
+        modifier = modifier
+            .width(100.dp)
+            .clickable(onClick = onClickPrenda)
+    ) {
         Box(modifier = modifier) {
             AsyncImage(
                 model = image,
@@ -41,7 +44,9 @@ fun ClotheCard(
             )
             IconButton(
                 onClick = onClickFavourite,
-                modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(4.dp)
             ) {
                 Icon(
                     painter = painterResource(R.drawable.favorite_icon),
@@ -51,9 +56,7 @@ fun ClotheCard(
             }
 
 
-
         }
-
 
 
     }
@@ -63,7 +66,8 @@ fun ClotheCard(
 @Preview(showBackground = true)
 @Composable
 fun ClotheCardPreview() {
-    val image = "android.resource://net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose/${R.drawable.cloud_icon}"
+    val image =
+        "android.resource://net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose/${R.drawable.cloud_icon}"
     val name = "Sample garment"
     JetPackComposeTheme() {
         ClotheCard(
