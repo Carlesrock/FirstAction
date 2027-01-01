@@ -142,7 +142,7 @@ fun PerfilDesplegable(
                         style = MaterialTheme.typography.titleMedium
                     )
                     NavigationDrawerItem(
-                        label = { Text("Settings") },
+                        label = { Text(text = stringResource(R.string.ajustes)) },//TODO() Cambiar a StringResource
                         selected = false,
                         icon = {
                             Icon(
@@ -150,11 +150,11 @@ fun PerfilDesplegable(
                                 contentDescription = null
                             )
                         },
-                        badge = { Text("20") }, // Placeholder
-                        onClick = { /* Handle click */ }
+                      //  badge = { Text("20") }, // Placeholder
+                        onClick = { /* Handle click */ }//TODO() CREAR PANTALLA CON AJUSTES
                     )
                     NavigationDrawerItem(
-                        label = { Text("Help and feedback") },
+                        label = { Text(text = stringResource(R.string.ayuda_feedback)) },
                         selected = false,
                         icon = {
                             Icon(
@@ -162,14 +162,14 @@ fun PerfilDesplegable(
                                 contentDescription = null
                             )
                         },
-                        onClick = { /* Handle click */ },
+                        onClick = { /* Handle click */ }//TODO() CREAR PANTALLA CON LA AYUDA
                     )
                     Spacer(Modifier.height(12.dp))
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                     //Creamos el cerrarSesión
                     NavigationDrawerItem(
-                        label = {Text("Cerrar sesión")},
+                        label = {Text(text = stringResource(R.string.cerrar_session))},
                         selected = false,
                         icon = {
                             Icon(

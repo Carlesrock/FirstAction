@@ -93,7 +93,9 @@
 
     <!--PerfilDesplegable.kt -->
     <string name="titulo_perfil">%s</string>
-
+    <string name="ajustes">Ajustes</string>
+    <string name="ayuda_feedback">Ayuda y feedback</string>
+    <string name="cerrar_session">Cerrar Sesión</string>
 
 
 </resources>
