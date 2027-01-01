@@ -159,6 +159,7 @@ fun FirstActionApp() {
                     }
                     entry<Armario> {
                         ClosetScreen(//TODO()
+                            usuario = UsuarioRepositorio.getAllUsers().first(),
                             listaPrenda = PrendaRepositorio.getAllClothes(),
                             listaConjunto = ConjuntoRepositorio.getAllOutfits(),
 

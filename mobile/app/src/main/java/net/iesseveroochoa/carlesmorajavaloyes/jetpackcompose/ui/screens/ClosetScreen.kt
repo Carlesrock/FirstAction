@@ -59,32 +59,69 @@ import net.iesseveroochoa.carlesmorajavaloyes.jetpackcompose.ui.theme.Typography
 fun ClosetScreen(
     listaPrenda: List<Prenda>,
     listaConjunto: List<Conjunto>,
+    usuario: Usuario,
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
     var prendaOconjunto by rememberSaveable() { mutableStateOf(false) } //prenda == false
-    var prendaABuscar by rememberSaveable() { mutableStateOf("") }
     var isFavorito by rememberSaveable() {mutableStateOf(false) }
     var categoriaSeleccionada by rememberSaveable { mutableStateOf<String?>(null) }
-    //Creo una variable para filtrar por
-    val obtenerFavoritos = PrendaRepositorio.obtenerFavoritas(usuarioId = 1)
-    
+    val clothes = PrendaRepositorio.getAllClothes()
+    val outfits = ConjuntoRepositorio.getAllOutfits()
+
     //Obtener nombres
     var buscar by rememberSaveable() {mutableStateOf("") }
 
     val categorias = listaPrenda.map { it.categoria.nombre }.distinct()
 
-    val prendas = PrendaRepositorio.getAllClothes()
 
-    //Para el UISTATE de closetScreen
-    fun filtrarPorNombre(
-        prendas:List<Prenda>,
-        buscar:String
-    ):List<Prenda>{
-        return prendas.filter {
-            it.nombre.contains(buscar.trim(), ignoreCase = true)
+    //prendas
+
+
+
+    val favoritosIdsPrendas = rememberSaveable (usuario) {
+        mutableStateListOf<Int>().apply {
+            addAll(PrendaRepositorio.obtenerFavoritas(usuario.id).map { it.id })
         }
     }
+
+    val prendasAmostrar = if(isFavorito) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
+    val prendasFiltradas = prendasAmostrar.filter {
+        (categoriaSeleccionada == null || it.categoria.nombre == categoriaSeleccionada) &&
+                it.nombre.contains(buscar.trim(), ignoreCase = true)
+    }
+
+    //Conjuntos
+    val favoritosIdsConjuntos = rememberSaveable(usuario) {
+        mutableStateListOf<Int>().apply {
+            addAll(ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id).map { it.id })
+        }
+    }
+
+    val conjuntosAmostrar = if(isFavorito) ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id) else outfits
+    val conjuntosFiltrados = conjuntosAmostrar.filter {
+        it.nombre.contains(buscar.trim(),ignoreCase = true)
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
 
 
     Column(
@@ -172,7 +209,7 @@ fun ClosetScreen(
                 )
                 Spacer(modifier = modifier.weight(1f))
                 Text(
-                    text = stringResource(R.string.cant_prenda_o_conjunto, listaConjunto.size)
+                    text = stringResource(R.string.cant_prenda_o_conjunto, conjuntosFiltrados.size)
                 )
             }
 
@@ -187,18 +224,19 @@ fun ClosetScreen(
                 )
                 Spacer(modifier = modifier.weight(1f))
                 Text(
-                    text = stringResource(R.string.cant_prenda_o_conjunto, listaPrenda.size)
+                    text = stringResource(R.string.cant_prenda_o_conjunto, prendasFiltradas.size)
                 )
             }
-
-
         }
         Spacer(modifier = Modifier.height(16.dp))
         ClosetList(
+
             isElegido = prendaOconjunto,
-            textBuscar = buscar,
-            categoriaSeleccionada = categoriaSeleccionada,
-            onClickFavoriteFilter = isFavorito ,
+
+            prendaIdsFavorito = favoritosIdsPrendas,
+            conjuntoIdsFavorito = favoritosIdsConjuntos,
+            onMostrarConjuntoFiltrado = conjuntosFiltrados,
+            onMostrarPrendasFiltradas = prendasFiltradas,
             onPrendaClick = {
                 //TODO() NAVEGACIÓN A PRENDASCREEN
             },
@@ -292,43 +330,17 @@ fun FiltroPrenda(
 
 @Composable
 fun ClosetList(
+
     isElegido: Boolean,
-    textBuscar:String,
-    categoriaSeleccionada: String?,
-    onClickFavoriteFilter:Boolean,
+    prendaIdsFavorito: MutableList<Int>,
+    conjuntoIdsFavorito: MutableList<Int>,
+    onMostrarConjuntoFiltrado: List<Conjunto>,
+    onMostrarPrendasFiltradas: List<Prenda>,
     onPrendaClick:() -> Unit,
     usuario: Usuario,
     modifier: Modifier = Modifier
 ) {
-    //prendas
-
-    val clothes = PrendaRepositorio.getAllClothes()
-    val favoritosIdsPrendas = rememberSaveable (usuario) {
-        mutableStateListOf<Int>().apply {
-            addAll(PrendaRepositorio.obtenerFavoritas(usuario.id).map { it.id })
-        }
-    }
-
-    val prendasAmostrar = if(onClickFavoriteFilter) PrendaRepositorio.obtenerFavoritas(usuarioId = usuario.id)else clothes
-    val prendasFiltradas = prendasAmostrar.filter {
-        (categoriaSeleccionada == null || it.categoria.nombre == categoriaSeleccionada) &&
-                it.nombre.contains(textBuscar.trim(), ignoreCase = true)
-    }
-
-    //Conjuntos
-    val outfits = ConjuntoRepositorio.getAllOutfits()
-    val favoritosIdsConjuntos = rememberSaveable(usuario) {
-        mutableStateListOf<Int>().apply {
-            addAll(ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id).map { it.id })
-        }
-    }
-
-    val conjuntosAmostrar = if(onClickFavoriteFilter) ConjuntoRepositorio.obtenerFavoritos(usuarioId = usuario.id) else outfits
-    val conjuntosFiltrados = conjuntosAmostrar.filter {
-        it.nombre.contains(textBuscar.trim(),ignoreCase = true)
-    }
-
-    LazyVerticalGrid(
+       LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier
             .fillMaxWidth()
@@ -338,38 +350,31 @@ fun ClosetList(
     ) {
         if (isElegido) {
             //TODO() Carda para outfits
-            items(conjuntosFiltrados){ e->
+            items(onMostrarConjuntoFiltrado){ e->
                 OutfitCard(
                     fotoOutfit = e.fotoConjunto,
-                    isFavorito = e.id in favoritosIdsConjuntos,
+                    isFavorito = e.id in conjuntoIdsFavorito,
                     onConjuntoClick = {
                             //TODO() Hay que hacer outfitScreen.kt
 
                     },
                     onClickFavorite = {
-                        Log.d("CARLES","conjunto ${e.id}")
                         val cambiarAFavorita = ConjuntoRepositorio.alternarFavorito(usuarioId = usuario.id, conjuntoId = e.id)
-                        Log.d("Carles","${e.id} añadido " )
-
-                        if(cambiarAFavorita) favoritosIdsConjuntos.add(e.id)else favoritosIdsConjuntos.remove(e.id)
-                        Log.d("Carles","$favoritosIdsConjuntos")
+                        if(cambiarAFavorita) conjuntoIdsFavorito.add(e.id)else conjuntoIdsFavorito.remove(e.id)
                     }
                 )
             }
         } else {
-            items(prendasFiltradas) { e ->//TODO() CREAR ADVERTENCIA DE QUE NO HAY PRENDAS
-              /*  if(prendasAmostrar.isEmpty()){
-                    Text("No hay prendas ")
-                }*/
+            items(onMostrarPrendasFiltradas) { e ->//TODO() CREAR ADVERTENCIA DE QUE NO HAY PRENDAS
+
                 ClotheCard(
                     image = e.fotoPrenda,
-                    isFavourite = e.id in favoritosIdsPrendas,
+                    isFavourite = e.id in prendaIdsFavorito,
                     onClickFavourite = {
-                        Log.d("CARLES","${e.id}")
                         val ahoraEsFavorita = PrendaRepositorio.alternarFavorito(usuario.id, e.id)
-                        if (ahoraEsFavorita) favoritosIdsPrendas.add(e.id) else favoritosIdsPrendas.remove(e.id)
+                        if (ahoraEsFavorita) prendaIdsFavorito.add(e.id) else prendaIdsFavorito.remove(e.id)
                     },
-                    onClickPrenda = onPrendaClick,
+                    onClickPrenda = onPrendaClick,//TODO() HAY QUE HACER prendaScreen.kt
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -384,6 +389,7 @@ fun ClosetList(
 fun ClotheScreenPreview() {
     JetPackComposeTheme {
         ClosetScreen(
+            usuario = UsuarioRepositorio.getAllUsers().first(),
             listaPrenda = PrendaRepositorio.getAllClothes(),
             listaConjunto = ConjuntoRepositorio.getAllOutfits()
         )
